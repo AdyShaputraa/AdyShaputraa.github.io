@@ -62,6 +62,9 @@
 
 html {
   background-color: var(--background);
+  /* The exiting page is removed after the transition; keep the browser from
+     re-anchoring the restored scroll position to the document top. */
+  overflow-anchor: none;
 }
 
 body {

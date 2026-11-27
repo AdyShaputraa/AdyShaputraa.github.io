@@ -14,6 +14,7 @@ Situs memakai Next.js App Router dengan static export. Beranda dan detail proyek
 - Curtain amber hanya dipakai untuk beranda ke detail. Curtain menutup penuh saat pergantian konten, lalu membuka dari atas lewat animasi `scaleY` 600 ms. Navigasi detail ke beranda, detail ke detail, dan tombol back/forward memakai fade tanpa curtain.
 - `components/shared-text.tsx` memakai `layoutId` Motion untuk judul dan nomor proyek. `MotionConfig reducedMotion="user"` mematikan animasi transform dan layout saat pengguna meminta reduced motion.
 - Saat reduced motion, curtain tidak dirender dan fade dipersingkat menjadi 150 ms.
+- Posisi scroll halaman disimpan saat tautan diklik. Tombol back/forward memulihkan posisi itu, dan `overflow-anchor: none` pada `html` mencegah browser menggeser posisi ketika halaman lama dilepas dari DOM.
 - Preferensi tema dan bahasa tidak terpengaruh transisi. Pindah bahasa tetap memuat halaman penuh karena memakai root layout berbeda.
 
 ## Alternatif yang dipertimbangkan
@@ -25,6 +26,7 @@ Situs memakai Next.js App Router dengan static export. Beranda dan detail proyek
 ## Konsekuensi
 
 - Selama transisi ada dua halaman di DOM. Halaman lama diposisikan absolute oleh `popLayout` supaya tidak menggeser layout atau memicu scroll jump.
+- `overflow-anchor` dimatikan secara global. Situs ini tidak bergantung pada scroll anchoring untuk konten yang berubah tinggi, jadi risikonya kecil.
 - Transisi baru mulai setelah data rute siap diambil App Router. Curtain menutupi momen pergantian konten, jadi pengguna tidak melihat kedipan.
 - Judul dan nomor bisa terlihat sedang bergerak di atas wipe. Ini diterima untuk prototipe dan akan dihaluskan saat Showcase (#11) memakai pola yang sama.
 - Refresh penuh, deep link, dan pindah bahasa tidak memakai transisi. Itu disengaja agar tetap sederhana dan dapat diprediksi.

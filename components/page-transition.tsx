@@ -29,16 +29,38 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const reducedMotion = useReducedMotion();
   const previousPath = useRef(pathname);
   const skipCurtain = useRef(false);
+  const scrollPositions = useRef(new Map<string, number>());
+  const pendingScroll = useRef<{ pathname: string; top: number } | null>(null);
   const [curtainId, setCurtainId] = useState<number | null>(null);
   // During the render that swaps pages, the ref still points at the previous
   // route, so the incoming page can skip its fade when a curtain will cover it.
   const entersWithCurtain =
     !isDetailPath(previousPath.current) && isDetailPath(pathname);
+  const isPopNavigation = skipCurtain.current;
+
+  useEffect(() => {
+    const rememberScroll = (event: MouseEvent) => {
+      const target =
+        event.target instanceof Element
+          ? event.target.closest("a[href]")
+          : null;
+      if (!target) return;
+      scrollPositions.current.set(window.location.pathname, window.scrollY);
+    };
+
+    document.addEventListener("click", rememberScroll, true);
+    return () => document.removeEventListener("click", rememberScroll, true);
+  }, []);
 
   useEffect(() => {
     const onPopState = () => {
-      // Back/forward already has a scroll position to restore. Skip the curtain.
+      // Back/forward already has a position to restore. Skip the curtain and
+      // bring the saved scroll offset back with the page.
       skipCurtain.current = true;
+
+      const target = window.location.pathname;
+      const top = scrollPositions.current.get(target);
+      if (top !== undefined) pendingScroll.current = { pathname: target, top };
     };
 
     window.addEventListener("popstate", onPopState);
@@ -51,6 +73,16 @@ export function PageTransition({ children }: { children: ReactNode }) {
     const fromDetail = isDetailPath(previousPath.current);
     const toDetail = isDetailPath(pathname);
     previousPath.current = pathname;
+
+    const pending = pendingScroll.current;
+    if (pending && pending.pathname === pathname) {
+      pendingScroll.current = null;
+      const restore = () => window.scrollTo(0, pending.top);
+      restore();
+      requestAnimationFrame(restore);
+      // Next scrolls to the top after navigation; restore once more after it.
+      window.setTimeout(restore, 150);
+    }
 
     if (skipCurtain.current) {
       skipCurtain.current = false;
@@ -66,7 +98,10 @@ export function PageTransition({ children }: { children: ReactNode }) {
       <AnimatePresence initial={false} mode="popLayout">
         <motion.div
           key={pathname}
-          initial={{ opacity: entersWithCurtain && !reducedMotion ? 1 : 0 }}
+          initial={{
+            opacity:
+              (entersWithCurtain && !reducedMotion) || isPopNavigation ? 1 : 0,
+          }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{
