@@ -10,14 +10,45 @@ export const projectSlugs = [
 ] as const;
 export type ProjectSlug = (typeof projectSlugs)[number];
 
+export interface TerminalHelpItem {
+  command: string;
+  description: string;
+}
+
 export interface TerminalCopy {
   user: string;
-  whoami: string;
-  identity: string;
-  status: string;
-  statusValue: string;
-  next: string;
-  nextValue: string;
+  prompt: string;
+  label: string;
+  outputLabel: string;
+  inputLabel: string;
+  placeholder: string;
+  chipsLabel: string;
+  noscriptHint: string;
+  identity: {
+    name: string;
+    role: string;
+    note: string;
+  };
+  helpIntro: string;
+  helpItems: TerminalHelpItem[];
+  unknown: string;
+  projectsIntro: string;
+  projectsHint: string;
+  contactIntro: string;
+  contactHint: string;
+  contactLink: string;
+  cvMessage: string;
+  cvAction: string;
+  themeUsage: string;
+  themeApplied: string;
+  themeLabels: {
+    light: string;
+    dark: string;
+  };
+  languageUsage: string;
+  languageApplied: string;
+  languageLabels: Record<Locale, string>;
+  clearHint: string;
 }
 
 export interface SectionCopy {

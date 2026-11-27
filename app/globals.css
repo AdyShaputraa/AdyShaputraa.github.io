@@ -97,6 +97,37 @@ html[data-intro="play"] .boot-intro {
   animation: intro-caret 1s steps(1, end) infinite;
 }
 
+@keyframes terminal-type {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: 6ch;
+  }
+}
+
+@keyframes terminal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.terminal-type {
+  display: inline-block;
+  max-width: 6ch;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  animation: terminal-type 480ms steps(6, end) both;
+}
+
+.terminal-boot-output {
+  animation: terminal-fade 260ms ease-out 520ms both;
+}
+
 .texture-noise {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   background-size: 160px 160px;
@@ -148,6 +179,16 @@ html[data-intro="play"] .boot-intro {
 
 @media (prefers-reduced-motion: reduce) {
   .intro-caret {
+    animation: none;
+    opacity: 1;
+  }
+
+  .terminal-type {
+    animation: none;
+    max-width: none;
+  }
+
+  .terminal-boot-output {
     animation: none;
     opacity: 1;
   }

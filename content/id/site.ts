@@ -160,12 +160,75 @@ export const site = {
     },
     terminal: {
       user: "ady@portfolio: ~",
-      whoami: "whoami",
-      identity: "ady",
-      status: "stack",
-      statusValue: "php · typescript · react · next",
-      next: "next",
-      nextValue: "about, projects, contact",
+      prompt: "ady@portfolio:~$",
+      label: "Terminal interaktif",
+      outputLabel: "Output terminal",
+      inputLabel: "Perintah terminal",
+      placeholder: "Ketik perintah, lalu Enter",
+      chipsLabel: "Perintah cepat",
+      noscriptHint:
+        "JavaScript nonaktif. Terminal interaktif tidak berjalan. Semua informasi ada di section Tentang, Proyek, dan Kontak.",
+      identity: {
+        name: "Ady Shaputra",
+        role: "Fullstack Software Engineer",
+        note: "Sistem enterprise: HR, ERP, dan manajemen aset perkeretaapian.",
+      },
+      helpIntro: "Perintah yang tersedia:",
+      helpItems: [
+        {
+          command: "help",
+          description: "Tampilkan daftar perintah ini.",
+        },
+        {
+          command: "whoami",
+          description: "Nama, peran, dan fokus.",
+        },
+        {
+          command: "projects",
+          description: "Daftar proyek dengan tautan detail.",
+        },
+        {
+          command: "contact",
+          description: "Email dan tautan kontak.",
+        },
+        {
+          command: "cv",
+          description: "Unduh CV (PDF, Bahasa Indonesia).",
+        },
+        {
+          command: "theme [dark|light]",
+          description: "Ganti tema. Tanpa argumen, berganti antara terang dan gelap.",
+        },
+        {
+          command: "lang [id|en]",
+          description: "Ganti bahasa. Tanpa argumen, berganti antara Indonesia dan English.",
+        },
+        {
+          command: "clear",
+          description: "Bersihkan output.",
+        },
+      ],
+      unknown: "Perintah tidak dikenal: {command}. Ketik help.",
+      projectsIntro: "Proyek di portofolio ini:",
+      projectsHint: "Buka detail untuk ringkasan, peran, dan tech stack.",
+      contactIntro: "Kirim email ke:",
+      contactHint: "Section Kontak di bawah juga memuat tautan GitHub dan LinkedIn.",
+      contactLink: "Buka section Kontak",
+      cvMessage: "Mengunduh CV (PDF, Bahasa Indonesia).",
+      cvAction: "Unduh CV",
+      themeUsage: "Gunakan theme dark atau theme light.",
+      themeApplied: "Tema diubah ke {theme}.",
+      themeLabels: {
+        light: "terang",
+        dark: "gelap",
+      },
+      languageUsage: "Gunakan lang id atau lang en.",
+      languageApplied: "Bahasa diubah ke {language}.",
+      languageLabels: {
+        id: "Indonesia",
+        en: "English",
+      },
+      clearHint: "Output dibersihkan. Ketik help untuk mulai lagi.",
     },
   },
   footer: {

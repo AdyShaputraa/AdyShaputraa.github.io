@@ -3,7 +3,7 @@
 Portofolio personal **Ady Shaputra**, Fullstack Software Engineer.
 Karakter Creative & Experimental yang tetap Balanced, dengan benang merah **"works on my machine"**.
 
-Status: **Tahap 4 (Interaksi) berjalan.** Hero, navbar, About, Showcase, Contact, footer, detail proyek, visual abstrak, dan intro boot terminal sudah aktif.
+Status: **Tahap 4 (Interaksi) berjalan.** Hero, navbar, About, Showcase, Contact, footer, detail proyek, visual abstrak, intro boot, dan terminal hero interaktif sudah aktif.
 
 ## Dokumen
 
@@ -39,6 +39,12 @@ Navbar floating pill ada di `components/navbar.tsx`: mengecil setelah scroll 40 
 ## Hero
 
 Headline dan subheadline ID/EN ada di `content/id/site.ts` dan `content/en/site.ts`. Jumlah tahun pengalaman dihitung dari Desember 2018 di `lib/experience.ts` dan dibekukan saat build. Workflow deploy juga berjalan setiap awal bulan agar angka ikut bergerak tanpa edit konten. CTA proyek mengarah ke `#projects`. CTA CV mengunduh `public/cv.pdf`; versi EN memberi label "(Bahasa Indonesia)".
+
+## Terminal hero
+
+`components/hero-terminal.tsx` adalah terminal interaktif di hero, dimuat terpisah lewat `components/hero-terminal-slot.tsx` dengan `next/dynamic` dan `ssr: false`. Perintah yang tersedia: `help`, `whoami`, `projects`, `contact`, `cv`, `theme [dark|light]`, `lang [id|en]`, dan `clear`. `projects` menautkan ke halaman detail sesuai bahasa aktif, `cv` mengunduh `public/cv.pdf`, `theme` memakai `useTheme`, dan `lang` menyimpan preferensi lalu berpindah bahasa. Tanpa argumen, `theme` dan `lang` berganti ke nilai berikutnya.
+
+Output memakai `role="log"` dengan `aria-live="polite"` dan bisa difokuskan untuk digulir. Di desktop, perintah diketik lewat input; di bawah breakpoint `md`, input disembunyikan dan diganti delapan chip perintah yang bisa di-tap. Tidak ada focus trap: Tab berjalan dari log ke chip, lalu keluar ke section berikutnya. Animasi mengetik awal memakai CSS dan dimatikan oleh `prefers-reduced-motion`. Tanpa JavaScript, fallback menampilkan prompt dan catatan bahwa semua informasi tetap ada di section Tentang, Proyek, dan Kontak.
 
 ## Intro boot
 

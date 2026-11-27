@@ -160,12 +160,76 @@ export const site = {
     },
     terminal: {
       user: "ady@portfolio: ~",
-      whoami: "whoami",
-      identity: "ady",
-      status: "stack",
-      statusValue: "php · typescript · react · next",
-      next: "next",
-      nextValue: "about, projects, contact",
+      prompt: "ady@portfolio:~$",
+      label: "Interactive terminal",
+      outputLabel: "Terminal output",
+      inputLabel: "Terminal command",
+      placeholder: "Type a command, then Enter",
+      chipsLabel: "Quick commands",
+      noscriptHint:
+        "JavaScript is off. The interactive terminal is not running. All information is available in the About, Projects, and Contact sections.",
+      identity: {
+        name: "Ady Shaputra",
+        role: "Fullstack Software Engineer",
+        note: "Enterprise systems: HR, ERP, and railway asset management.",
+      },
+      helpIntro: "Available commands:",
+      helpItems: [
+        {
+          command: "help",
+          description: "Show this command list.",
+        },
+        {
+          command: "whoami",
+          description: "Name, role, and focus.",
+        },
+        {
+          command: "projects",
+          description: "Project list with detail links.",
+        },
+        {
+          command: "contact",
+          description: "Email and contact links.",
+        },
+        {
+          command: "cv",
+          description: "Download the CV (PDF, Bahasa Indonesia).",
+        },
+        {
+          command: "theme [dark|light]",
+          description: "Change the theme. No argument switches between light and dark.",
+        },
+        {
+          command: "lang [id|en]",
+          description: "Change the language. No argument switches between Indonesian and English.",
+        },
+        {
+          command: "clear",
+          description: "Clear the output.",
+        },
+      ],
+      unknown: "Unknown command: {command}. Type help.",
+      projectsIntro: "Projects in this portfolio:",
+      projectsHint: "Open a detail page for the overview, role, and tech stack.",
+      contactIntro: "Send an email to:",
+      contactHint:
+        "The Contact section below also has GitHub and LinkedIn links.",
+      contactLink: "Open the Contact section",
+      cvMessage: "Downloading the CV (PDF, Bahasa Indonesia).",
+      cvAction: "Download CV",
+      themeUsage: "Use theme dark or theme light.",
+      themeApplied: "Theme set to {theme}.",
+      themeLabels: {
+        light: "light",
+        dark: "dark",
+      },
+      languageUsage: "Use lang id or lang en.",
+      languageApplied: "Language set to {language}.",
+      languageLabels: {
+        id: "Indonesian",
+        en: "English",
+      },
+      clearHint: "Output cleared. Type help to start again.",
     },
   },
   footer: {

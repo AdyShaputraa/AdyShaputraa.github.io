@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { Locale, SiteCopy } from "@/content/types";
+import { getProjectList } from "@/content";
 import { AboutSection } from "@/components/about-section";
 import { ContactSection } from "@/components/contact-section";
+import { HeroTerminalSlot } from "@/components/hero-terminal-slot";
 import { PageBackground } from "@/components/page-background";
 import { ShowcaseSection } from "@/components/showcase-section";
 import { SiteFooter } from "@/components/site-footer";
@@ -18,6 +20,12 @@ export function HomeContent({
   const years = getExperienceYears();
   const subheadline = copy.home.hero.subheadline.replace("{n}", String(years));
   const homePath = localePath(locale, "/");
+  const terminalProjects = getProjectList(locale).map((project) => ({
+    slug: project.slug,
+    number: project.number,
+    title: project.title,
+    year: project.year,
+  }));
 
   return (
     <main className="relative isolate flex min-h-dvh flex-col overflow-hidden">
@@ -59,36 +67,16 @@ export function HomeContent({
           </section>
 
           <div className="w-full max-w-md justify-self-start lg:self-end lg:justify-self-end">
-            <aside className="overflow-hidden rounded-lg border border-border bg-surface">
-              <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-                <span aria-hidden="true" className="size-2 rounded-full bg-muted/40" />
-                <span aria-hidden="true" className="size-2 rounded-full bg-muted/40" />
-                <span aria-hidden="true" className="size-2 rounded-full bg-accent/70" />
-                <span className="ml-2 font-mono text-[11px] text-muted">
-                  {copy.home.terminal.user}
-                </span>
-              </div>
-              <div className="space-y-4 px-4 py-5 font-mono text-[13px] leading-6">
-                <p>
-                  <span className="text-accent">$</span>{" "}
-                  <span className="text-foreground">{copy.home.terminal.whoami}</span>
-                  <br />
-                  <span className="text-muted">{copy.home.terminal.identity}</span>
-                </p>
-                <p>
-                  <span className="text-accent">$</span>{" "}
-                  <span className="text-foreground">{copy.home.terminal.status}</span>
-                  <br />
-                  <span className="text-muted">{copy.home.terminal.statusValue}</span>
-                </p>
-                <p>
-                  <span className="text-accent">$</span>{" "}
-                  <span className="text-foreground">{copy.home.terminal.next}</span>
-                  <br />
-                  <span className="text-muted">{copy.home.terminal.nextValue}</span>
-                </p>
-              </div>
-            </aside>
+            <HeroTerminalSlot
+              copy={copy.home.terminal}
+              locale={locale}
+              projects={terminalProjects}
+            />
+            <noscript>
+              <p className="mt-3 text-[11px] leading-relaxed text-muted">
+                {copy.home.terminal.noscriptHint}
+              </p>
+            </noscript>
           </div>
         </div>
 
