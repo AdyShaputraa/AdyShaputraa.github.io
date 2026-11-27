@@ -20,11 +20,34 @@ export interface TerminalCopy {
   nextValue: string;
 }
 
+export interface SectionCopy {
+  title: string;
+  body: string;
+}
+
+export interface NavCopy {
+  mainLabel: string;
+  about: string;
+  projects: string;
+  contact: string;
+  theme: string;
+  language: string;
+  cvPending: string;
+  cvPendingTitle: string;
+  themeToLight: string;
+  themeToDark: string;
+  switchLanguage: string;
+  openMenu: string;
+  closeMenu: string;
+  menuTitle: string;
+}
+
 export interface SiteCopy {
   metadata: {
     title: string;
     description: string;
   };
+  nav: NavCopy;
   home: {
     prompt: string;
     stageLabel: string;
@@ -35,6 +58,11 @@ export interface SiteCopy {
     stage: string;
     motto: string;
     prototypeLabel: string;
+    sections: {
+      about: SectionCopy;
+      projects: SectionCopy;
+      contact: SectionCopy;
+    };
     terminal: TerminalCopy;
   };
   project: {

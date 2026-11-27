@@ -32,6 +32,10 @@ Tema mengikuti preferensi sistem pada kunjungan pertama. Skrip kecil di `<head>`
 
 Prototipe transisi ada di `components/page-transition.tsx` dan `components/shared-text.tsx`. Beranda ke detail memakai curtain amber 600 ms dan shared element judul serta nomor lewat `layoutId`. Navigasi setingkat memakai fade. Reduced motion memakai crossfade tanpa curtain. Alasan, alternatif, dan risikonya dicatat di [docs/adr/0001-page-transitions.md](docs/adr/0001-page-transitions.md).
 
+## Navigasi
+
+Navbar floating pill ada di `components/navbar.tsx`: mengecil setelah scroll 40 px, menandai section aktif lewat IntersectionObserver, dan menyediakan sheet mobile dengan focus trap, Esc, klik backdrop, serta penutupan saat rute berubah. Toggle tema memakai `useTheme`, toggle bahasa memakai `useLocaleSwitch`. Tombol CV masih berupa label "CV segera" sampai file PDF dari #9 tersedia. Section About, Projects, dan Contact saat ini berupa stub jujur agar tautan navigasi punya tujuan; isinya diganti di #7, #11, dan #8.
+
 ## Pengembangan lokal
 
 ```bash

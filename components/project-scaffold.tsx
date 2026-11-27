@@ -17,7 +17,7 @@ export function ProjectScaffold({
     <main className="relative isolate flex min-h-dvh flex-col overflow-hidden">
       <PageBackground />
 
-      <div className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col px-6 py-8 sm:px-10 sm:py-12">
+      <div className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col px-6 pb-8 pt-24 sm:px-10 sm:pb-12 sm:pt-28">
         <Link
           href={localePath(locale, "/")}
           className="inline-flex min-h-11 w-fit items-center font-mono text-sm text-muted transition-colors hover:text-accent"
