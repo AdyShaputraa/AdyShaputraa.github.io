@@ -1,8 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import type { ProjectVisual as ProjectVisualKey } from "@/content/types";
-import { ProjectVisualArt } from "@/components/project-visual-art";
+
+const ProjectVisualArt = dynamic(
+  () =>
+    import("@/components/project-visual-art").then(
+      (module) => module.ProjectVisualArt,
+    ),
+  { ssr: false, loading: () => null },
+);
 
 export function ProjectVisual({ visual }: { visual: ProjectVisualKey }) {
   const container = useRef<HTMLDivElement>(null);

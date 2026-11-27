@@ -9,6 +9,7 @@ export const site = {
   },
   nav: {
     mainLabel: "Main navigation",
+    skipToContent: "Skip to main content",
     about: "About",
     projects: "Projects",
     contact: "Contact",

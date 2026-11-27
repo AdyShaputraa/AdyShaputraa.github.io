@@ -29,7 +29,7 @@ export default function IdLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <Document lang="id">
+    <Document lang="id" skipLabel={copy.nav.skipToContent}>
       <PersonJsonLd locale="id" description={copy.metadata.description} />
       <Navbar locale="id" labels={copy.nav} />
       <PageTransition>{children}</PageTransition>

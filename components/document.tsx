@@ -7,9 +7,11 @@ import type { Locale } from "@/content/types";
 
 export function Document({
   lang,
+  skipLabel,
   children,
 }: {
   lang: Locale;
+  skipLabel: string;
   children: ReactNode;
 }) {
   return (
@@ -19,6 +21,9 @@ export function Document({
         <script src="/boot-intro.js" />
       </head>
       <body className={`${GeistSans.variable} ${GeistMono.variable} font-sans`}>
+        <a href="#main" className="skip-link">
+          {skipLabel}
+        </a>
         {children}
         <ScrollProgress />
         <CustomCursor />

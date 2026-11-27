@@ -140,6 +140,7 @@ export interface IntroCopy {
 
 export interface NavCopy {
   mainLabel: string;
+  skipToContent: string;
   about: string;
   projects: string;
   contact: string;

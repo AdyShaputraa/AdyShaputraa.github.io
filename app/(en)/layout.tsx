@@ -29,7 +29,7 @@ export default function EnLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <Document lang="en">
+    <Document lang="en" skipLabel={copy.nav.skipToContent}>
       <PersonJsonLd locale="en" description={copy.metadata.description} />
       <Navbar locale="en" labels={copy.nav} />
       <PageTransition>{children}</PageTransition>

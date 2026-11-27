@@ -9,6 +9,7 @@ export const site = {
   },
   nav: {
     mainLabel: "Navigasi utama",
+    skipToContent: "Lewati ke konten utama",
     about: "Tentang",
     projects: "Proyek",
     contact: "Kontak",

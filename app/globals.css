@@ -7,8 +7,9 @@
   --foreground: #1c1917;
   --muted: #57534e;
   --accent: #b45309;
+  --accent-hover: #92400e;
   --on-accent: #ffffff;
-  --focus-ring: #b45309;
+  --focus-ring: #92400e;
   --accent-soft: rgb(180 83 9 / 0.12);
 
   color-scheme: light;
@@ -21,6 +22,7 @@
   --foreground: #fafaf9;
   --muted: #a8a29e;
   --accent: #f59e0b;
+  --accent-hover: #fbbf24;
   --on-accent: #0c0a09;
   --focus-ring: #f59e0b;
   --accent-soft: rgb(245 158 11 / 0.14);
@@ -55,6 +57,7 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--on-accent);
 
   --text-hero: clamp(2.5rem, 7vw, 4.75rem);
@@ -70,6 +73,28 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 0.5rem;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transform: translateY(-200%);
+  transition: transform 150ms ease-out;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
 }
 
 /* The boot intro is server-rendered but only displayed when the head script
@@ -99,10 +124,10 @@ html[data-intro="play"] .boot-intro {
 
 @keyframes terminal-type {
   from {
-    max-width: 0;
+    clip-path: inset(0 100% 0 0);
   }
   to {
-    max-width: 6ch;
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -117,8 +142,6 @@ html[data-intro="play"] .boot-intro {
 
 .terminal-type {
   display: inline-block;
-  max-width: 6ch;
-  overflow: hidden;
   white-space: nowrap;
   vertical-align: bottom;
   animation: terminal-type 480ms steps(6, end) both;
@@ -155,7 +178,6 @@ html[data-intro="play"] .boot-intro {
   transition:
     transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 450ms ease-out;
-  will-change: transform, opacity;
 }
 
 [data-reveal="active"] .reveal-line-inner,
@@ -165,8 +187,8 @@ html[data-intro="play"] .boot-intro {
 }
 
 .texture-noise {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 96px 96px;
 }
 
 .no-scrollbar {
@@ -214,6 +236,10 @@ html[data-intro="play"] .boot-intro {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+
   .intro-caret {
     animation: none;
     opacity: 1;
@@ -221,7 +247,7 @@ html[data-intro="play"] .boot-intro {
 
   .terminal-type {
     animation: none;
-    max-width: none;
+    clip-path: none;
   }
 
   .terminal-boot-output {
@@ -250,7 +276,6 @@ html[data-intro="play"] .boot-intro {
     opacity: 1;
     transform: none;
     transition: none;
-    will-change: auto;
   }
 
   .visual-fade,
@@ -289,4 +314,9 @@ html[data-intro="play"] .boot-intro {
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
+}
+
+main:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
 }

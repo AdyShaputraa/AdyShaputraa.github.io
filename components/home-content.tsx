@@ -29,7 +29,11 @@ export function HomeContent({
   }));
 
   return (
-    <main className="relative isolate flex min-h-dvh flex-col overflow-hidden">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="relative isolate flex min-h-dvh flex-col overflow-hidden"
+    >
       <PageBackground />
 
       <HeroParallax className="pointer-events-none absolute right-6 top-44 -z-10 hidden -rotate-3 lg:block">
@@ -54,7 +58,7 @@ export function HomeContent({
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href={`${homePath}#projects`}
-                className="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent transition-colors hover:bg-accent/90"
+                className="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover"
               >
                 {copy.home.hero.ctaProjects}
               </Link>

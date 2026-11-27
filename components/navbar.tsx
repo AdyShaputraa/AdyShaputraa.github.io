@@ -218,7 +218,7 @@ export function Navbar({
         className="fixed left-1/2 top-4 z-40 -translate-x-1/2"
       >
         <div
-          className={`flex items-center gap-1 rounded-full border transition-[height,padding,background-color,border-color] duration-300 ease-out motion-reduce:transition-none ${
+          className={`flex items-center gap-1 rounded-full border transition-[background-color,border-color] duration-300 ease-out motion-reduce:transition-none ${
             scrolled
               ? "h-12 border-border bg-background/90 px-2 backdrop-blur-md"
               : "h-14 border-transparent bg-surface px-3"
@@ -247,14 +247,17 @@ export function Navbar({
               </Link>
             ))}
 
-            <span aria-hidden="true" className="mx-1 h-5 w-px bg-border" />
+            <span
+              aria-hidden="true"
+              className="nav-js-only mx-1 h-5 w-px bg-border"
+            />
 
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={themeAction}
               title={themeAction}
-              className="flex size-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-muted/10 hover:text-foreground"
+              className="nav-js-only flex size-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-muted/10 hover:text-foreground"
             >
               {theme === "dark" ? <SunIcon /> : <MoonIcon />}
             </button>
@@ -264,7 +267,7 @@ export function Navbar({
               onClick={switchLocale}
               aria-label={`${labels.switchLanguage}: ${targetLocale.toUpperCase()}`}
               title={labels.switchLanguage}
-              className="flex min-h-11 items-center rounded-full px-3 font-mono text-xs text-muted transition-colors hover:bg-muted/10 hover:text-foreground"
+              className="nav-js-only flex min-h-11 items-center rounded-full px-3 font-mono text-xs text-muted transition-colors hover:bg-muted/10 hover:text-foreground"
             >
               {targetLocale.toUpperCase()}
             </button>
@@ -287,12 +290,16 @@ export function Navbar({
             aria-expanded={open}
             aria-controls="nav-sheet"
             aria-label={labels.openMenu}
-            className="flex size-11 items-center justify-center rounded-full text-foreground md:hidden"
+            className="nav-js-only flex size-11 items-center justify-center rounded-full text-foreground md:hidden"
           >
             <MenuIcon />
           </button>
         </div>
       </nav>
+
+      <noscript>
+        <style>{`.nav-js-only{display:none!important}`}</style>
+      </noscript>
 
       <AnimatePresence>
         {open && (

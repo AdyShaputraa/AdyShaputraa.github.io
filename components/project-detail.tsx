@@ -49,7 +49,11 @@ export function ProjectDetail({
   copy: SiteCopy;
 }) {
   return (
-    <main className="relative isolate flex min-h-dvh flex-col overflow-hidden">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="relative isolate flex min-h-dvh flex-col overflow-hidden"
+    >
       <PageBackground />
 
       <div className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col px-6 pb-8 pt-24 sm:px-10 sm:pb-12 sm:pt-28">

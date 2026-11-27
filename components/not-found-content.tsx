@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PageBackground } from "@/components/page-background";
 
 function primaryLinkClass() {
-  return "inline-flex min-h-11 items-center rounded-lg bg-accent px-4 text-sm font-medium text-on-accent transition-colors hover:bg-accent/90";
+  return "inline-flex min-h-11 items-center rounded-lg bg-accent px-4 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover";
 }
 
 function secondaryLinkClass() {
@@ -11,7 +11,11 @@ function secondaryLinkClass() {
 
 export function NotFoundContent() {
   return (
-    <main className="relative isolate flex min-h-dvh flex-col overflow-hidden">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="relative isolate flex min-h-dvh flex-col overflow-hidden"
+    >
       <PageBackground />
 
       <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-6 pb-16 pt-28 sm:px-10 sm:pb-24 sm:pt-32">

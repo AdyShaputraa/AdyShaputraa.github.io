@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <Document lang="id">
+    <Document lang="id" skipLabel="Lewati ke konten utama">
       <NotFoundContent />
     </Document>
   );
