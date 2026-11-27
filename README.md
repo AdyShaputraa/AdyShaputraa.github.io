@@ -1,18 +1,46 @@
 # adyshaputraa.github.io
 
-Portofolio personal **Ady Shaputra** — Fullstack Software Engineer.
+Portofolio personal **Ady Shaputra**, Fullstack Software Engineer.
 Karakter Creative & Experimental yang tetap Balanced, dengan benang merah **"works on my machine"**.
 
-Status: **planning final, belum ada implementasi.**
+Status: **Tahap 0 (fondasi) sudah jalan.** Halaman placeholder ter-deploy, konten menyusul di tahap berikutnya.
 
 ## Dokumen
 
 - [Spesifikasi final](docs/Spesifikasi%20Final%20Portofolio%20Ady%20Shaputra.md)
 - [Peta pekerjaan (epic #23)](https://github.com/AdyShaputraa/AdyShaputraa.github.io/issues/23)
 
-## Rencana stack
+## Stack
 
-Next.js (App Router) · React · TypeScript · Tailwind CSS · Motion (`motion/react`) · static export ke GitHub Pages.
+Next.js 16 (App Router, static export) · React 19 · TypeScript · Tailwind CSS 4 · Motion (`motion/react`) · Geist · GitHub Pages.
+
+Tidak ada API route, middleware, atau fitur server-only. Seluruh situs adalah file statis.
+
+## Pengembangan lokal
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static export ke folder out/
+npm run preview  # menyajikan out/ secara lokal
+```
+
+## Deploy
+
+Push ke `main` memicu `.github/workflows/deploy.yml`: install, build, upload `out/`, lalu deploy ke GitHub Pages. Bisa juga dijalankan manual lewat `workflow_dispatch`.
+
+Setelan sekali jalan di repo: **Settings → Pages → Source → GitHub Actions**. Folder `public/.nojekyll` ikut ter-export agar `_next/` tidak diabaikan GitHub Pages.
+
+## Struktur folder
+
+```text
+app/          rute dan layout Next.js
+components/   komponen UI
+content/      konten bilingual
+lib/          utilitas dan tipe bersama
+public/       aset statis
+docs/         spesifikasi
+```
 
 ## Tahapan
 
@@ -25,7 +53,3 @@ Next.js (App Router) · React · TypeScript · Tailwind CSS · Motion (`motion/r
 | 4 | Intro boot, terminal, cursor, interaksi kartu, efek scroll | Tahap 4 · Interaksi |
 | 5 | Konten EN, 404, SEO, OG | Tahap 5 · Konten EN, 404, SEO |
 | 6 | Blok GitHub, performa, aksesibilitas, uji perangkat | Tahap 6 · Rilis |
-
-## Pengembangan lokal
-
-Perintah build belum tersedia karena proyek belum diinisialisasi. Lihat issue [#1](https://github.com/AdyShaputraa/AdyShaputraa.github.io/issues/1).
