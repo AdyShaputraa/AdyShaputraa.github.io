@@ -13,8 +13,8 @@ export const site = {
     contact: "Contact",
     theme: "Theme",
     language: "Language",
-    cvPending: "CV soon",
-    cvPendingTitle: "The CV file is not ready yet",
+    cv: "CV",
+    cvTitle: "Download CV (PDF, Bahasa Indonesia)",
     themeToLight: "Switch to light theme",
     themeToDark: "Switch to dark theme",
     switchLanguage: "Switch language",
@@ -128,10 +128,7 @@ export const site = {
         "Fullstack Software Engineer · {n}+ years building enterprise systems: HR, ERP, and railway asset management.",
       ctaProjects: "View projects",
       ctaCv: "Download CV (Bahasa Indonesia)",
-      cvNote: "The CV file is coming soon.",
     },
-    stage: "Stage 2 of 6",
-    motto: "works on my machine",
     prototypeLabel: "Transition prototype",
     sections: {
       projects: {
@@ -140,7 +137,17 @@ export const site = {
       },
       contact: {
         title: "Get in touch",
-        body: "The full Contact section is being prepared. For now, reach out on GitHub or LinkedIn.",
+        body: "Have a role, a project, or a technical question? Send an email, or say hello on GitHub and LinkedIn.",
+        prompt: "contact --email",
+        emailAction: "Send email",
+        copyAction: "Copy email",
+        copied: "Copied",
+        copyFailed: "Copy failed. Select the address above manually.",
+        cvAction: "Download CV (Bahasa Indonesia)",
+        linksLabel: "Or say hello on",
+        externalHint: "opens in a new tab",
+        noscriptHint: "JavaScript is off. You can copy the address above manually.",
+        noscriptAction: "Open mail app",
       },
     },
     terminal: {
@@ -152,6 +159,10 @@ export const site = {
       next: "next",
       nextValue: "about, projects, contact",
     },
+  },
+  footer: {
+    log: "Tested on 1 laptop ✔ (other laptops: unknown)",
+    copyright: "© {year} Ady Shaputra",
   },
   project: {
     label: "// project",

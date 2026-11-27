@@ -13,8 +13,8 @@ export const site = {
     contact: "Kontak",
     theme: "Tema",
     language: "Bahasa",
-    cvPending: "CV segera",
-    cvPendingTitle: "File CV belum tersedia",
+    cv: "CV",
+    cvTitle: "Unduh CV (PDF, Bahasa Indonesia)",
     themeToLight: "Aktifkan tema terang",
     themeToDark: "Aktifkan tema gelap",
     switchLanguage: "Ganti bahasa",
@@ -128,10 +128,7 @@ export const site = {
         "Fullstack Software Engineer · {n}+ tahun membangun sistem enterprise: HR, ERP, hingga manajemen aset perkeretaapian.",
       ctaProjects: "Lihat proyek",
       ctaCv: "Download CV",
-      cvNote: "File CV segera hadir.",
     },
-    stage: "Tahap 2 dari 6",
-    motto: "works on my machine",
     prototypeLabel: "Prototipe transisi",
     sections: {
       projects: {
@@ -140,7 +137,17 @@ export const site = {
       },
       contact: {
         title: "Hubungi saya",
-        body: "Bagian Contact lengkap sedang disiapkan. Sementara, hubungi lewat GitHub atau LinkedIn.",
+        body: "Ada peran, proyek, atau pertanyaan teknis? Kirim email, atau sapa lewat GitHub dan LinkedIn.",
+        prompt: "contact --email",
+        emailAction: "Kirim email",
+        copyAction: "Salin email",
+        copied: "Tersalin",
+        copyFailed: "Gagal menyalin. Salin manual dari alamat di atas.",
+        cvAction: "Download CV",
+        linksLabel: "Atau sapa lewat",
+        externalHint: "membuka tab baru",
+        noscriptHint: "JavaScript nonaktif. Alamat di atas bisa disalin manual.",
+        noscriptAction: "Buka aplikasi email",
       },
     },
     terminal: {
@@ -152,6 +159,10 @@ export const site = {
       next: "next",
       nextValue: "about, projects, contact",
     },
+  },
+  footer: {
+    log: "Tested on 1 laptop ✔ (laptop lain: tidak diketahui)",
+    copyright: "© {year} Ady Shaputra",
   },
   project: {
     label: "// proyek",

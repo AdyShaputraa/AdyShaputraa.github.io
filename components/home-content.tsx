@@ -2,8 +2,10 @@ import Link from "next/link";
 import type { Locale, SiteCopy } from "@/content/types";
 import { getProject } from "@/content";
 import { AboutSection } from "@/components/about-section";
+import { ContactSection } from "@/components/contact-section";
 import { PageBackground } from "@/components/page-background";
 import { SharedText } from "@/components/shared-text";
+import { SiteFooter } from "@/components/site-footer";
 import { getExperienceYears } from "@/lib/experience";
 import { localePath } from "@/lib/i18n";
 
@@ -48,24 +50,14 @@ export function HomeContent({
                 {copy.home.hero.ctaProjects}
               </Link>
 
-              {/* TODO(#9): enable the download when public/cv.pdf exists. */}
-              <button
-                type="button"
-                disabled
-                aria-describedby="hero-cv-note"
-                title={copy.home.hero.cvNote}
-                className="inline-flex min-h-11 items-center rounded-lg border border-border px-5 text-sm font-medium text-muted disabled:cursor-not-allowed disabled:opacity-60"
+              <a
+                href="/cv.pdf"
+                download
+                className="inline-flex min-h-11 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
               >
                 {copy.home.hero.ctaCv}
-              </button>
+              </a>
             </div>
-
-            <p
-              id="hero-cv-note"
-              className="mt-3 font-mono text-xs text-muted"
-            >
-              {copy.home.hero.cvNote}
-            </p>
           </section>
 
           <div className="w-full max-w-md justify-self-start lg:self-end lg:justify-self-end">
@@ -151,47 +143,9 @@ export function HomeContent({
           ) : null}
         </section>
 
-        <section
-          id="contact"
-          className="flex min-h-[70vh] scroll-mt-24 flex-col justify-center border-t border-border py-16 sm:py-24"
-        >
-          <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
-            <div>
-              <p className="font-mono text-sm text-accent">// contact</p>
-              <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-                {copy.home.sections.contact.title}
-              </h2>
-            </div>
-            <div>
-              <p className="max-w-xl text-pretty leading-relaxed text-muted">
-                {copy.home.sections.contact.body}
-              </p>
-              <div className="mt-5 flex flex-wrap gap-x-6">
-                <a
-                  href="https://github.com/AdyShaputraa"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 items-center font-mono text-sm text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent"
-                >
-                  GitHub
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/adyshptr"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 items-center font-mono text-sm text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent"
-                >
-                  LinkedIn
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <ContactSection copy={copy.home.sections.contact} />
 
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5 font-mono text-xs text-muted">
-          <span>{copy.home.stage}</span>
-          <span>{copy.home.motto}</span>
-        </footer>
+        <SiteFooter copy={copy.footer} />
       </div>
     </main>
   );

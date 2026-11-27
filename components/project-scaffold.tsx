@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Locale, ProjectSummary, SiteCopy } from "@/content/types";
 import { PageBackground } from "@/components/page-background";
 import { SharedText } from "@/components/shared-text";
+import { SiteFooter } from "@/components/site-footer";
 import { localePath } from "@/lib/i18n";
 
 export function ProjectScaffold({
@@ -57,9 +58,7 @@ export function ProjectScaffold({
           </p>
         </article>
 
-        <footer className="border-t border-border pt-5 font-mono text-xs text-muted">
-          {copy.home.motto}
-        </footer>
+        <SiteFooter copy={copy.footer} />
       </div>
     </main>
   );

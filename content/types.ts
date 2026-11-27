@@ -25,6 +25,26 @@ export interface SectionCopy {
   body: string;
 }
 
+export interface ContactCopy {
+  title: string;
+  body: string;
+  prompt: string;
+  emailAction: string;
+  copyAction: string;
+  copied: string;
+  copyFailed: string;
+  cvAction: string;
+  linksLabel: string;
+  externalHint: string;
+  noscriptHint: string;
+  noscriptAction: string;
+}
+
+export interface FooterCopy {
+  log: string;
+  copyright: string;
+}
+
 export interface StackGroup {
   label: string;
   items: string[];
@@ -60,8 +80,8 @@ export interface NavCopy {
   contact: string;
   theme: string;
   language: string;
-  cvPending: string;
-  cvPendingTitle: string;
+  cv: string;
+  cvTitle: string;
   themeToLight: string;
   themeToDark: string;
   switchLanguage: string;
@@ -83,17 +103,15 @@ export interface SiteCopy {
       subheadline: string;
       ctaProjects: string;
       ctaCv: string;
-      cvNote: string;
     };
-    stage: string;
-    motto: string;
     prototypeLabel: string;
     sections: {
       projects: SectionCopy;
-      contact: SectionCopy;
+      contact: ContactCopy;
     };
     terminal: TerminalCopy;
   };
+  footer: FooterCopy;
   project: {
     label: string;
     backHome: string;

@@ -269,13 +269,15 @@ export function Navbar({
               {targetLocale.toUpperCase()}
             </button>
 
-            {/* TODO(#9): replace with the CV download link once the PDF exists. */}
-            <span
-              title={labels.cvPendingTitle}
-              className="flex min-h-11 items-center px-2 font-mono text-[11px] text-muted"
+            <a
+              href="/cv.pdf"
+              download
+              title={labels.cvTitle}
+              aria-label={labels.cvTitle}
+              className="flex min-h-11 items-center rounded-full px-3 font-mono text-xs text-muted transition-colors hover:bg-muted/10 hover:text-foreground"
             >
-              {labels.cvPending}
-            </span>
+              {labels.cv}
+            </a>
           </div>
 
           <button
@@ -384,14 +386,16 @@ export function Navbar({
                   </button>
                 </div>
 
-                {/* TODO(#9): replace with the CV download link once the PDF exists. */}
                 <div className="flex min-h-11 items-center border-t border-border pt-2">
-                  <span
-                    title={labels.cvPendingTitle}
-                    className="font-mono text-xs text-muted"
+                  <a
+                    href="/cv.pdf"
+                    download
+                    title={labels.cvTitle}
+                    aria-label={labels.cvTitle}
+                    className="flex min-h-11 items-center font-mono text-sm text-foreground transition-colors hover:text-accent"
                   >
-                    {labels.cvPending}
-                  </span>
+                    {labels.cv}
+                  </a>
                 </div>
               </div>
             </motion.div>

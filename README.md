@@ -3,7 +3,7 @@
 Portofolio personal **Ady Shaputra**, Fullstack Software Engineer.
 Karakter Creative & Experimental yang tetap Balanced, dengan benang merah **"works on my machine"**.
 
-Status: **Tahap 2 (beranda) berjalan.** Hero, navbar, dan About sudah aktif. Showcase dan Contact masih berupa stub.
+Status: **Tahap 2 (beranda) berjalan.** Hero, navbar, About, Contact, dan footer sudah aktif. Showcase masih berupa stub.
 
 ## Dokumen
 
@@ -34,15 +34,19 @@ Prototipe transisi ada di `components/page-transition.tsx` dan `components/share
 
 ## Navigasi
 
-Navbar floating pill ada di `components/navbar.tsx`: mengecil setelah scroll 40 px, menandai section aktif lewat IntersectionObserver, dan menyediakan sheet mobile dengan focus trap, Esc, klik backdrop, serta penutupan saat rute berubah. Toggle tema memakai `useTheme`, toggle bahasa memakai `useLocaleSwitch`. Tombol CV masih berupa label "CV segera" sampai file PDF dari #9 tersedia. Section Projects dan Contact saat ini berupa stub jujur agar tautan navigasi punya tujuan; isinya diganti di #11 dan #8.
+Navbar floating pill ada di `components/navbar.tsx`: mengecil setelah scroll 40 px, menandai section aktif lewat IntersectionObserver, dan menyediakan sheet mobile dengan focus trap, Esc, klik backdrop, serta penutupan saat rute berubah. Toggle tema memakai `useTheme`, toggle bahasa memakai `useLocaleSwitch`. Tombol CV mengunduh `public/cv.pdf`. Section Projects masih berupa stub jujur agar tautan navigasi punya tujuan; isinya diganti di #11. Contact dan footer sudah final untuk Tahap 2 (#8).
 
 ## Hero
 
-Headline dan subheadline ID/EN ada di `content/id/site.ts` dan `content/en/site.ts`. Jumlah tahun pengalaman dihitung dari Desember 2018 di `lib/experience.ts` dan dibekukan saat build. Workflow deploy juga berjalan setiap awal bulan agar angka ikut bergerak tanpa edit konten. CTA proyek mengarah ke `#projects`. CTA CV masih nonaktif dengan catatan "segera" sampai file PDF dari #9 tersedia.
+Headline dan subheadline ID/EN ada di `content/id/site.ts` dan `content/en/site.ts`. Jumlah tahun pengalaman dihitung dari Desember 2018 di `lib/experience.ts` dan dibekukan saat build. Workflow deploy juga berjalan setiap awal bulan agar angka ikut bergerak tanpa edit konten. CTA proyek mengarah ke `#projects`. CTA CV mengunduh `public/cv.pdf`; versi EN memberi label "(Bahasa Indonesia)".
 
 ## About
 
 Bio ID/EN, kartu whoami, tiga statistik, dan tech stack ada di `components/about-section.tsx` dan `content/`. Statistik 7+ tahun dihitung dari Desember 2018; angka 5 proyek dan 5 instalasi dihitung dari daftar masing-masing. Tech stack leveling up dipisah dengan catatan belum pengalaman produksi. Bio masih berupa draf yang menunggu konfirmasi di #9.
+
+## Contact dan footer
+
+Section Contact ada di `components/contact-section.tsx`. Alamat email dirakit dari `lib/contact.ts` di sisi klien: HTML awal memakai `mailto:` ber-encoding dan teks email dipecah, sehingga alamat utuh tidak muncul di view-source. Tombol salin memakai Clipboard API dengan fallback `execCommand`, umpan balik visual, dan `role="status"` + `aria-live="polite"`. Tanpa JavaScript, tombol interaktif disembunyikan dan tautan email cadangan tetap tersedia. Footer log dan hak cipta ada di `components/site-footer.tsx`; tahun mengikuti build dan workflow bulanan.
 
 ## Pengembangan lokal
 
