@@ -3,7 +3,7 @@
 Portofolio personal **Ady Shaputra**, Fullstack Software Engineer.
 Karakter Creative & Experimental yang tetap Balanced, dengan benang merah **"works on my machine"**.
 
-Status: **Tahap 4 (Interaksi) berjalan.** Hero, navbar, About, Showcase, Contact, footer, detail proyek, visual abstrak, intro boot, terminal hero interaktif, custom cursor, interaksi kartu proyek, dan empat efek scroll sudah aktif.
+Status: **Tahap 5 (Konten EN, 404, SEO) berjalan.** Hero, navbar, About, Showcase, Contact, footer, detail proyek, visual abstrak, intro boot, terminal hero interaktif, custom cursor, interaksi kartu, empat efek scroll, dan halaman 404 kustom sudah aktif.
 
 ## Dokumen
 
@@ -96,6 +96,12 @@ Saat `prefers-reduced-motion`, tilt, lift, dan wipe dimatikan. Curtain visual me
 `components/project-detail.tsx` merender header, Overview, Role, Responsibilities, tiga fitur utama, Tech stack, visual abstrak, dan navigasi proyek berikutnya. Metadata title dan description dibuat per proyek di kedua bahasa. Tautan kembali mengarah ke Showcase dengan bahasa aktif, dan proyek terakhir kembali ke proyek pertama.
 
 `components/project-visual.tsx` melakukan lazy render saat visual mendekati viewport, dengan fallback agar tetap tampil jika observer tidak berjalan. `components/project-visual-art.tsx` berisi lima SVG unik dengan reveal opacity/transform, `aria-hidden`, dan caption teks. Animasi dimatikan saat `prefers-reduced-motion`.
+
+## Halaman 404
+
+`app/global-not-found.tsx` dipakai karena aplikasi punya dua root layout per bahasa. Flag `experimental.globalNotFound` di `next.config.ts` membuat Next menghasilkan `out/404.html`, dan GitHub Pages memakainya untuk path tak dikenal, termasuk `/en/*`. Halamannya bilingual: judul dan tautan Indonesia serta Inggris ke Beranda, Proyek, dan Kontak. Tampilan memakai `Document` yang sama untuk tema, font Geist, skrip tema, dan latar dekoratif, dengan terminal log sebagai identitas dan metadata `noindex`.
+
+`output: "export"` hanya aktif saat production, sehingga `next dev` tetap bisa merender halaman 404 kustom untuk slug proyek yang tidak ada. Halaman proyek memakai `dynamicParams = false`. Halaman 404 hanya mereferensikan aset yang memang ada, jadi tidak ada loop 404 untuk CSS, JavaScript, atau font.
 
 ## Pengembangan lokal
 

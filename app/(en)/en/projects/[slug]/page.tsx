@@ -13,6 +13,8 @@ export function generateStaticParams() {
   return projectSlugs.map((slug) => ({ slug }));
 }
 
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject("en", slug);
