@@ -3,7 +3,7 @@
 Portofolio personal **Ady Shaputra**, Fullstack Software Engineer.
 Karakter Creative & Experimental yang tetap Balanced, dengan benang merah **"works on my machine"**.
 
-Status: **Tahap 4 (Interaksi) berjalan.** Hero, navbar, About, Showcase, Contact, footer, detail proyek, visual abstrak, intro boot, terminal hero interaktif, dan custom cursor sudah aktif.
+Status: **Tahap 4 (Interaksi) berjalan.** Hero, navbar, About, Showcase, Contact, footer, detail proyek, visual abstrak, intro boot, terminal hero interaktif, custom cursor, dan interaksi kartu proyek sudah aktif.
 
 ## Dokumen
 
@@ -70,7 +70,15 @@ Section Contact ada di `components/contact-section.tsx`. Alamat email dirakit da
 
 ## Showcase
 
-`components/showcase-section.tsx` merender dua kartu featured dan tiga kartu grid dari `getProjectList`. Di desktop kartu featured memakai scroller horizontal dengan snap; di mobile menjadi tumpukan vertikal tanpa overflow. Seluruh kartu memakai stretched link ke halaman detail dan focus state keyboard; fokus pada kartu kedua menggeser scroller agar kartu aktif terlihat. Slot GitHub ada di `components/github-showcase-slot.tsx` dan masih tersembunyi sampai #21. Interaksi tilt/reveal kartu menunggu #17.
+`components/showcase-section.tsx` merender dua kartu featured dan tiga kartu grid dari `getProjectList`. Di desktop kartu featured memakai scroller horizontal dengan snap; di mobile menjadi tumpukan vertikal tanpa overflow. Seluruh kartu memakai stretched link ke halaman detail dan focus state keyboard; fokus pada kartu kedua menggeser scroller agar kartu aktif terlihat. Slot GitHub ada di `components/github-showcase-slot.tsx` dan masih tersembunyi sampai #21.
+
+## Interaksi kartu proyek
+
+`components/project-card.tsx` menangani dua varian kartu dengan perilaku yang sama. Di pointer presisi, kartu terangkat 4 px, ring aksen muncul lewat opacity, dan kemiringan maksimal 3 derajat mengikuti pointer dengan spring. Visual abstrak terbuka lewat wipe `clip-path`, lalu panel preview menampilkan tiga fitur utama dan tiga chip tech stack. Ring dan preview juga terbuka lewat `:focus-within` agar keyboard bekerja sebelum hidrasi.
+
+Di layar sentuh, tidak ada tilt atau lift. Setiap kartu memakai IntersectionObserver dengan pita tengah layar; kartu yang melewati pita itu aktif, visual terbuka, dan preview tampil. Tidak ada perubahan layout, jadi scroll tidak terganggu. Media dan preview memakai `pointer-events: none` supaya seluruh kartu tetap menjadi satu stretched link, dengan hanya satu elemen fokus per kartu.
+
+Saat `prefers-reduced-motion`, tilt, lift, dan wipe dimatikan. Curtain visual memudar lewat opacity, preview memudar tanpa geser, dan animasi internal SVG sudah dimatikan lewat aturan global. Transisi kartu hanya memakai `translate`, `opacity`, dan `clip-path`.
 
 ## Detail proyek
 

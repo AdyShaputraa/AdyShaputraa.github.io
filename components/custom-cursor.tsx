@@ -159,7 +159,7 @@ export function CustomCursor() {
           }`}
         />
         <span
-          className={`absolute -left-8 -top-8 flex size-16 items-center justify-center rounded-full border border-accent bg-background font-mono text-[10px] text-foreground transition-[scale,opacity] duration-150 motion-reduce:transition-none ${
+          className={`absolute -left-7 -top-7 flex size-14 items-center justify-center rounded-full border border-accent bg-background font-mono text-[9px] text-foreground transition-[scale,opacity] duration-150 motion-reduce:transition-none ${
             mode === "view" ? "scale-100 opacity-100" : "scale-75 opacity-0"
           }`}
         >
