@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Locale, ProjectSummary, SiteCopy } from "@/content/types";
 import { PageBackground } from "@/components/page-background";
+import { SharedText } from "@/components/shared-text";
 import { localePath } from "@/lib/i18n";
 
 export function ProjectScaffold({
@@ -25,9 +26,19 @@ export function ProjectScaffold({
         </Link>
 
         <article className="flex flex-1 flex-col justify-center py-12">
-          <p className="font-mono text-sm text-accent">{copy.project.label}</p>
+          <div className="flex items-center gap-3 font-mono text-sm text-accent">
+            <SharedText layoutId={`project-number-${project.slug}`}>
+              {project.number}
+            </SharedText>
+            <p>{copy.project.label}</p>
+          </div>
           <h1 className="mt-4 max-w-3xl text-balance text-hero font-semibold leading-[0.95] tracking-tight">
-            {project.title}
+            <SharedText
+              layoutId={`project-title-${project.slug}`}
+              className="block"
+            >
+              {project.title}
+            </SharedText>
           </h1>
 
           <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 font-mono text-sm">

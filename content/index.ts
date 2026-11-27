@@ -27,5 +27,12 @@ export function getProject(
   slug: string,
 ): ProjectSummary | null {
   if (!isProjectSlug(slug)) return null;
-  return { slug, ...getProjectsCopy(locale)[slug] };
+
+  const index = projectSlugs.indexOf(slug);
+
+  return {
+    slug,
+    number: String(index + 1).padStart(2, "0"),
+    ...getProjectsCopy(locale)[slug],
+  };
 }

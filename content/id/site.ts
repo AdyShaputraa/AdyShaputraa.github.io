@@ -15,6 +15,7 @@ export const site = {
     progressLink: "Pantau progres di GitHub",
     stage: "Tahap 0 dari 6",
     motto: "works on my machine",
+    prototypeLabel: "Prototipe transisi",
     terminal: {
       user: "ady@portfolio: ~",
       whoami: "whoami",

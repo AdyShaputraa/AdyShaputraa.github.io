@@ -13,5 +13,5 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function HomePage() {
-  return <PlaceholderHome copy={copy} />;
+  return <PlaceholderHome copy={copy} locale="id" />;
 }

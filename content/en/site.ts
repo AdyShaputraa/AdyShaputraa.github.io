@@ -15,6 +15,7 @@ export const site = {
     progressLink: "Track progress on GitHub",
     stage: "Stage 0 of 6",
     motto: "works on my machine",
+    prototypeLabel: "Transition prototype",
     terminal: {
       user: "ady@portfolio: ~",
       whoami: "whoami",

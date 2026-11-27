@@ -1,10 +1,22 @@
-import type { SiteCopy } from "@/content/types";
+import Link from "next/link";
+import type { Locale, SiteCopy } from "@/content/types";
+import { getProject } from "@/content";
 import { PageBackground } from "@/components/page-background";
+import { SharedText } from "@/components/shared-text";
+import { localePath } from "@/lib/i18n";
 
 const GITHUB_EPIC_URL =
   "https://github.com/AdyShaputraa/AdyShaputraa.github.io/issues/23";
 
-export function PlaceholderHome({ copy }: { copy: SiteCopy }) {
+export function PlaceholderHome({
+  copy,
+  locale,
+}: {
+  copy: SiteCopy;
+  locale: Locale;
+}) {
+  const featured = getProject(locale, "cmms-railway");
+
   return (
     <main className="relative isolate flex min-h-dvh flex-col overflow-hidden">
       <PageBackground />
@@ -35,36 +47,68 @@ export function PlaceholderHome({ copy }: { copy: SiteCopy }) {
             </a>
           </section>
 
-          <aside className="w-full max-w-md justify-self-start overflow-hidden rounded-lg border border-border bg-surface lg:justify-self-end">
-            <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-              <span aria-hidden="true" className="size-2 rounded-full bg-muted/40" />
-              <span aria-hidden="true" className="size-2 rounded-full bg-muted/40" />
-              <span aria-hidden="true" className="size-2 rounded-full bg-accent/70" />
-              <span className="ml-2 font-mono text-[11px] text-muted">
-                {copy.home.terminal.user}
-              </span>
-            </div>
-            <div className="space-y-4 px-4 py-5 font-mono text-[13px] leading-6">
-              <p>
-                <span className="text-accent">$</span>{" "}
-                <span className="text-foreground">{copy.home.terminal.whoami}</span>
-                <br />
-                <span className="text-muted">{copy.home.terminal.identity}</span>
-              </p>
-              <p>
-                <span className="text-accent">$</span>{" "}
-                <span className="text-foreground">{copy.home.terminal.status}</span>
-                <br />
-                <span className="text-muted">{copy.home.terminal.statusValue}</span>
-              </p>
-              <p>
-                <span className="text-accent">$</span>{" "}
-                <span className="text-foreground">{copy.home.terminal.next}</span>
-                <br />
-                <span className="text-muted">{copy.home.terminal.nextValue}</span>
-              </p>
-            </div>
-          </aside>
+          <div className="w-full max-w-md justify-self-start lg:justify-self-end">
+            <aside className="overflow-hidden rounded-lg border border-border bg-surface">
+              <div className="flex items-center gap-2 border-b border-border px-4 py-3">
+                <span aria-hidden="true" className="size-2 rounded-full bg-muted/40" />
+                <span aria-hidden="true" className="size-2 rounded-full bg-muted/40" />
+                <span aria-hidden="true" className="size-2 rounded-full bg-accent/70" />
+                <span className="ml-2 font-mono text-[11px] text-muted">
+                  {copy.home.terminal.user}
+                </span>
+              </div>
+              <div className="space-y-4 px-4 py-5 font-mono text-[13px] leading-6">
+                <p>
+                  <span className="text-accent">$</span>{" "}
+                  <span className="text-foreground">{copy.home.terminal.whoami}</span>
+                  <br />
+                  <span className="text-muted">{copy.home.terminal.identity}</span>
+                </p>
+                <p>
+                  <span className="text-accent">$</span>{" "}
+                  <span className="text-foreground">{copy.home.terminal.status}</span>
+                  <br />
+                  <span className="text-muted">{copy.home.terminal.statusValue}</span>
+                </p>
+                <p>
+                  <span className="text-accent">$</span>{" "}
+                  <span className="text-foreground">{copy.home.terminal.next}</span>
+                  <br />
+                  <span className="text-muted">{copy.home.terminal.nextValue}</span>
+                </p>
+              </div>
+            </aside>
+
+            {featured ? (
+              <div className="mt-4">
+                <p className="font-mono text-[11px] text-muted">
+                  {copy.home.prototypeLabel}
+                </p>
+                <Link
+                  href={localePath(locale, `/projects/${featured.slug}`)}
+                  className="group mt-2 flex min-h-11 items-center gap-4 rounded-lg border border-border bg-surface px-4 py-3 transition-colors hover:border-accent"
+                >
+                  <SharedText
+                    layoutId={`project-number-${featured.slug}`}
+                    className="font-mono text-sm text-accent"
+                  >
+                    {featured.number}
+                  </SharedText>
+                  <span className="min-w-0">
+                    <SharedText
+                      layoutId={`project-title-${featured.slug}`}
+                      className="block text-sm font-medium leading-snug text-foreground"
+                    >
+                      {featured.title}
+                    </SharedText>
+                    <span className="mt-0.5 block font-mono text-[11px] text-muted">
+                      {featured.year} · {featured.role}
+                    </span>
+                  </span>
+                </Link>
+              </div>
+            ) : null}
+          </div>
         </div>
 
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5 font-mono text-xs text-muted">

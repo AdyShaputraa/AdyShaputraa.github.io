@@ -34,6 +34,7 @@ export interface SiteCopy {
     progressLink: string;
     stage: string;
     motto: string;
+    prototypeLabel: string;
     terminal: TerminalCopy;
   };
   project: {
@@ -47,10 +48,11 @@ export interface SiteCopy {
 
 export interface ProjectSummary {
   slug: ProjectSlug;
+  number: string;
   title: string;
   year: string;
   role: string;
 }
 
-export type ProjectCopy = Omit<ProjectSummary, "slug">;
+export type ProjectCopy = Omit<ProjectSummary, "slug" | "number">;
 export type ProjectsCopy = Record<ProjectSlug, ProjectCopy>;

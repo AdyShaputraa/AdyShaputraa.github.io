@@ -28,6 +28,10 @@ Tema mengikuti preferensi sistem pada kunjungan pertama. Skrip kecil di `<head>`
 - `useLocaleSwitch` di `lib/use-locale-switch.ts` menyimpan preferensi dan mempertahankan path aktif, termasuk slug proyek. Tombolnya masuk ke #5.
 - Halaman detail proyek saat ini memakai scaffold minimal; konten lengkap menyusul di #10 dan #12.
 
+## Transisi
+
+Prototipe transisi ada di `components/page-transition.tsx` dan `components/shared-text.tsx`. Beranda ke detail memakai curtain amber 600 ms dan shared element judul serta nomor lewat `layoutId`. Navigasi setingkat memakai fade. Reduced motion memakai crossfade tanpa curtain. Alasan, alternatif, dan risikonya dicatat di [docs/adr/0001-page-transitions.md](docs/adr/0001-page-transitions.md).
+
 ## Pengembangan lokal
 
 ```bash
