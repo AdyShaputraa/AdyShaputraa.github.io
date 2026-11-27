@@ -82,6 +82,10 @@ export interface AboutCopy {
   };
 }
 
+export interface IntroCopy {
+  skipHint: string;
+}
+
 export interface NavCopy {
   mainLabel: string;
   about: string;
@@ -105,6 +109,7 @@ export interface SiteCopy {
     description: string;
   };
   nav: NavCopy;
+  intro: IntroCopy;
   about: AboutCopy;
   home: {
     hero: {

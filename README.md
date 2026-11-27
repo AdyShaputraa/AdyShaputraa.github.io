@@ -3,7 +3,7 @@
 Portofolio personal **Ady Shaputra**, Fullstack Software Engineer.
 Karakter Creative & Experimental yang tetap Balanced, dengan benang merah **"works on my machine"**.
 
-Status: **Tahap 3 (Showcase & detail) berjalan.** Hero, navbar, About, Showcase, Contact, footer, detail proyek, dan visual abstrak dengan reveal ringan sudah aktif.
+Status: **Tahap 4 (Interaksi) berjalan.** Hero, navbar, About, Showcase, Contact, footer, detail proyek, visual abstrak, dan intro boot terminal sudah aktif.
 
 ## Dokumen
 
@@ -39,6 +39,10 @@ Navbar floating pill ada di `components/navbar.tsx`: mengecil setelah scroll 40 
 ## Hero
 
 Headline dan subheadline ID/EN ada di `content/id/site.ts` dan `content/en/site.ts`. Jumlah tahun pengalaman dihitung dari Desember 2018 di `lib/experience.ts` dan dibekukan saat build. Workflow deploy juga berjalan setiap awal bulan agar angka ikut bergerak tanpa edit konten. CTA proyek mengarah ke `#projects`. CTA CV mengunduh `public/cv.pdf`; versi EN memberi label "(Bahasa Indonesia)".
+
+## Intro boot
+
+`components/boot-intro.tsx` menampilkan overlay terminal di beranda: perintah `ady@portfolio:~$ whoami` diketik, lalu nama **Ady Shaputra**, lalu overlay memudar ke hero. `public/boot-intro.js` berjalan di `<head>` untuk memutuskan sebelum paint: hanya beranda tanpa hash, belum pernah tampil di sesi ini (`sessionStorage`), dan `prefers-reduced-motion` tidak aktif. Konten hero tetap dirender di DOM; overlay hanya menutupinya. Klik di mana saja atau tekan tombol apa pun (termasuk Esc) langsung menutup intro. Jika storage diblokir, intro tetap berjalan tanpa error dan hanya bisa berulang per muat halaman. Failsafe 3,2 detik mencegah overlay tertinggal bila hidrasi gagal.
 
 ## About
 

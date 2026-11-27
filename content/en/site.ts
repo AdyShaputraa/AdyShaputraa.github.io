@@ -22,6 +22,9 @@ export const site = {
     closeMenu: "Close menu",
     menuTitle: "Menu",
   },
+  intro: {
+    skipHint: "Click, Esc, or press any key to skip",
+  },
   about: {
     title: "About me",
     bio: "I am a fullstack software engineer building internal systems for operational needs: HR, ERP, railway asset management, and document management. I work across PHP/CodeIgniter and JavaScript/TypeScript with React/Next.js, connecting APIs, relational databases, and Microsoft Dynamics 365 Business Central. I usually work across requirements analysis, implementation, SIT/UAT, and user support.",

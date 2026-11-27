@@ -22,6 +22,9 @@ export const site = {
     closeMenu: "Tutup menu",
     menuTitle: "Menu",
   },
+  intro: {
+    skipHint: "Klik, Esc, atau tombol apa pun untuk lewati",
+  },
   about: {
     title: "Tentang saya",
     bio: "Saya fullstack software engineer yang membangun sistem internal untuk kebutuhan operasional: HR, ERP, manajemen aset perkeretaapian, dan pengelolaan dokumen. Saya bekerja di sisi PHP/CodeIgniter dan JavaScript/TypeScript dengan React/Next.js, menyambungkan API, database relasional, dan Microsoft Dynamics 365 Business Central. Saya terbiasa bekerja dari analisis kebutuhan dan implementasi sampai SIT/UAT serta pendampingan pengguna.",

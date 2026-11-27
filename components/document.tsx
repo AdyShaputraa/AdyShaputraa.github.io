@@ -14,6 +14,7 @@ export function Document({
     <html lang={lang} suppressHydrationWarning>
       <head>
         <script src="/theme-init.js" />
+        <script src="/boot-intro.js" />
       </head>
       <body className={`${GeistSans.variable} ${GeistMono.variable} font-sans`}>
         {children}
