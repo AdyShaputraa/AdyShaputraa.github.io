@@ -35,7 +35,7 @@ export function ShowcaseScroller({
       role="region"
       aria-label={label}
       onFocus={onFocus}
-      className="no-scrollbar mt-4 grid gap-5 lg:-mx-8 lg:flex lg:snap-x lg:snap-mandatory lg:scroll-px-8 lg:overflow-x-auto lg:px-8 lg:py-8"
+      className="no-scrollbar mt-4 grid gap-5 lg:-mx-8 lg:flex lg:snap-x lg:snap-mandatory lg:scroll-px-8 lg:overflow-x-auto lg:overscroll-x-contain lg:px-8 lg:py-8"
     >
       {children}
     </div>

@@ -3,7 +3,7 @@
 Portofolio personal **Ady Shaputra**, Fullstack Software Engineer.
 Karakter Creative & Experimental yang tetap Balanced, dengan benang merah **"works on my machine"**.
 
-Status: **Tahap 4 (Interaksi) berjalan.** Hero, navbar, About, Showcase, Contact, footer, detail proyek, visual abstrak, intro boot, terminal hero interaktif, custom cursor, dan interaksi kartu proyek sudah aktif.
+Status: **Tahap 4 (Interaksi) berjalan.** Hero, navbar, About, Showcase, Contact, footer, detail proyek, visual abstrak, intro boot, terminal hero interaktif, custom cursor, interaksi kartu proyek, dan empat efek scroll sudah aktif.
 
 ## Dokumen
 
@@ -45,6 +45,17 @@ Headline dan subheadline ID/EN ada di `content/id/site.ts` dan `content/en/site.
 `components/hero-terminal.tsx` adalah terminal interaktif di hero, dimuat terpisah lewat `components/hero-terminal-slot.tsx` dengan `next/dynamic` dan `ssr: false`. Perintah yang tersedia: `help`, `whoami`, `projects`, `contact`, `cv`, `theme [dark|light]`, `lang [id|en]`, dan `clear`. `projects` menautkan ke halaman detail sesuai bahasa aktif, `cv` mengunduh `public/cv.pdf`, `theme` memakai `useTheme`, dan `lang` menyimpan preferensi lalu berpindah bahasa. Tanpa argumen, `theme` dan `lang` berganti ke nilai berikutnya.
 
 Output memakai `role="log"` dengan `aria-live="polite"` dan bisa difokuskan untuk digulir. Di desktop, perintah diketik lewat input; di bawah breakpoint `md`, input disembunyikan dan diganti delapan chip perintah yang bisa di-tap. Tidak ada focus trap: Tab berjalan dari log ke chip, lalu keluar ke section berikutnya. Animasi mengetik awal memakai CSS dan dimatikan oleh `prefers-reduced-motion`. Tanpa JavaScript, fallback menampilkan prompt dan catatan bahwa semua informasi tetap ada di section Tentang, Proyek, dan Kontak.
+
+## Efek scroll
+
+Empat efek scroll ada di Tahap 4, tanpa library smooth scroll dan tanpa scroll hijacking.
+
+- Progress bar: `components/scroll-progress.tsx` adalah bar 2 px di atas halaman. Posisi dihitung dari `scrollY` dan `scrollHeight`, diperbarui lewat `requestAnimationFrame`, lalu diterapkan sebagai `scaleX` pada `transform`. `ResizeObserver` menjaga nilai saat tinggi halaman berubah. Bar disembunyikan saat reduced motion.
+- Reveal teks per baris: `components/reveal-text.tsx` mengukur kata di lapisan tersembunyi, mengelompokkannya per baris, lalu menganimasikan setiap baris dengan `transform` dan `opacity` saat masuk viewport. Tinggi teks awal dan hasil pemisahan baris sama, jadi tidak ada CLS. Tanpa JavaScript, teks tetap tampil lewat fallback `noscript`. Saat reduced motion, semua baris langsung terlihat tanpa transisi.
+- Parallax ringan: `components/hero-parallax.tsx` menggeser cuplikan kode dekoratif di hero maksimal 32 px mengikuti scroll, memakai `requestAnimationFrame` dan `transform`. Saat reduced motion, transform dihapus.
+- Horizontal scroll: kartu featured Showcase memakai flex dan scroll-snap di desktop, lalu menjadi grid vertikal di mobile. `overscroll-x-contain` mencegah scroll horizontal merambat ke halaman.
+
+Reveal dipakai untuk judul Tentang, Proyek, Kontak, dan bio About. Progress bar mencakup semua section. Parallax hanya menyentuh elemen dekoratif hero. Tidak ada efek scroll tambahan.
 
 ## Custom cursor
 

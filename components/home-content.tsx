@@ -3,6 +3,7 @@ import type { Locale, SiteCopy } from "@/content/types";
 import { getProjectList } from "@/content";
 import { AboutSection } from "@/components/about-section";
 import { ContactSection } from "@/components/contact-section";
+import { HeroParallax } from "@/components/hero-parallax";
 import { HeroTerminalSlot } from "@/components/hero-terminal-slot";
 import { PageBackground } from "@/components/page-background";
 import { ShowcaseSection } from "@/components/showcase-section";
@@ -31,12 +32,14 @@ export function HomeContent({
     <main className="relative isolate flex min-h-dvh flex-col overflow-hidden">
       <PageBackground />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-6 top-44 -z-10 hidden -rotate-3 rounded border border-border bg-surface/60 px-4 py-3 font-mono text-[11px] leading-5 text-muted lg:block"
-      >
-        <pre>{`const ship = () =>\n  "works on my machine";`}</pre>
-      </div>
+      <HeroParallax className="pointer-events-none absolute right-6 top-44 -z-10 hidden -rotate-3 lg:block">
+        <div
+          aria-hidden="true"
+          className="rounded border border-border bg-surface/60 px-4 py-3 font-mono text-[11px] leading-5 text-muted"
+        >
+          <pre>{`const ship = () =>\n  "works on my machine";`}</pre>
+        </div>
+      </HeroParallax>
 
       <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 pb-8 pt-24 sm:px-10 sm:pb-12 sm:pt-28">
         <div className="grid flex-1 items-center gap-14 py-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:py-16">

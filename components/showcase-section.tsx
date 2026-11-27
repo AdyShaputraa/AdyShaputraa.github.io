@@ -5,6 +5,7 @@ import {
   FeaturedProjectCard,
   GridProjectCard,
 } from "@/components/project-card";
+import { RevealText } from "@/components/reveal-text";
 import { ShowcaseScroller } from "@/components/showcase-scroller";
 
 export function ShowcaseSection({
@@ -28,12 +29,12 @@ export function ShowcaseSection({
       <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
         <div>
           <p className="font-mono text-sm text-accent">// projects</p>
-          <h2
+          <RevealText
+            as="h2"
             id="projects-title"
+            text={section.title}
             className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl"
-          >
-            {section.title}
-          </h2>
+          />
         </div>
         <p className="max-w-xl self-end text-pretty leading-relaxed text-muted">
           {section.body}

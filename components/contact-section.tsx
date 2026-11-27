@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ContactCopy } from "@/content/types";
+import { RevealText } from "@/components/reveal-text";
 import {
   EMAIL_DOMAIN,
   EMAIL_USER,
@@ -79,12 +80,12 @@ export function ContactSection({ copy }: { copy: ContactCopy }) {
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
         <div>
           <p className="font-mono text-sm text-accent">// contact</p>
-          <h2
+          <RevealText
+            as="h2"
             id="contact-title"
+            text={copy.title}
             className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl"
-          >
-            {copy.title}
-          </h2>
+          />
         </div>
         <p className="max-w-sm text-pretty leading-relaxed text-muted lg:pb-1">
           {copy.body}
