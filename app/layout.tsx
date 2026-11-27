@@ -13,7 +13,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
+      <head>
+        <script src="/theme-init.js" />
+      </head>
       <body className={`${GeistSans.variable} ${GeistMono.variable} font-sans`}>
         {children}
       </body>

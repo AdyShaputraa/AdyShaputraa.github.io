@@ -1,51 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light dark;
-
-  --canvas: #fafaf9;
+  --background: #fafaf9;
   --surface: #ffffff;
-  --line: #e7e5e4;
-  --ink: #1c1917;
+  --border: #e7e5e4;
+  --foreground: #1c1917;
   --muted: #57534e;
   --accent: #b45309;
+  --on-accent: #ffffff;
+  --focus-ring: #b45309;
   --accent-soft: rgb(180 83 9 / 0.12);
+
+  color-scheme: light;
 }
 
+[data-theme="dark"] {
+  --background: #0c0a09;
+  --surface: #1c1917;
+  --border: #292524;
+  --foreground: #fafaf9;
+  --muted: #a8a29e;
+  --accent: #f59e0b;
+  --on-accent: #0c0a09;
+  --focus-ring: #f59e0b;
+  --accent-soft: rgb(245 158 11 / 0.14);
+
+  color-scheme: dark;
+}
+
+/* No-JS fallback. The head script sets data-theme on every load. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --canvas: #0c0a09;
+  :root:not([data-theme]) {
+    --background: #0c0a09;
     --surface: #1c1917;
-    --line: #292524;
-    --ink: #fafaf9;
+    --border: #292524;
+    --foreground: #fafaf9;
     --muted: #a8a29e;
     --accent: #f59e0b;
+    --on-accent: #0c0a09;
+    --focus-ring: #f59e0b;
     --accent-soft: rgb(245 158 11 / 0.14);
+
+    color-scheme: dark;
   }
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --color-canvas: var(--canvas);
+
+  --color-background: var(--background);
   --color-surface: var(--surface);
-  --color-line: var(--line);
-  --color-ink: var(--ink);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+
+  --text-hero: clamp(2.5rem, 7vw, 5rem);
+}
+
+html {
+  background-color: var(--background);
 }
 
 body {
-  background-color: var(--canvas);
-  color: var(--ink);
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 ::selection {
   background-color: var(--accent);
-  color: var(--canvas);
+  color: var(--on-accent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }

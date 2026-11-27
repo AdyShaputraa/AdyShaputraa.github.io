@@ -16,6 +16,10 @@ Next.js 16 (App Router, static export) · React 19 · TypeScript · Tailwind CSS
 
 Tidak ada API route, middleware, atau fitur server-only. Seluruh situs adalah file statis.
 
+## Tema
+
+Tema mengikuti preferensi sistem pada kunjungan pertama. Skrip kecil di `<head>` membaca `localStorage` lalu `prefers-color-scheme` sebelum render, jadi tidak ada kedipan tema salah. Pilihan pengguna disimpan dan dipakai pada kunjungan berikutnya. Hook `useTheme` tersedia di `lib/use-theme.ts`; tombol toggle masuk ke #5. Token warna dan hasil uji kontras ada di [docs/kontras-warna.md](docs/kontras-warna.md).
+
 ## Pengembangan lokal
 
 ```bash
