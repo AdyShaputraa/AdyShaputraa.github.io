@@ -108,7 +108,7 @@ export function GitHubShowcase({
     <section
       id="github-showcase"
       aria-labelledby="github-title"
-      className="mt-14 rounded-xl border border-border bg-surface/40 p-6 sm:mt-20 sm:p-8"
+      className="mt-14 rounded-xl border border-border-control bg-surface/40 p-6 sm:mt-20 sm:p-8"
     >
       <noscript>
         <style>{"#github-showcase{display:none}"}</style>

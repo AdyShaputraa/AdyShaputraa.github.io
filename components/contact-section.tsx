@@ -122,7 +122,7 @@ export function ContactSection({ copy }: { copy: ContactCopy }) {
               className={`inline-flex min-h-11 items-center rounded-lg border px-5 text-sm font-medium transition-colors ${
                 status === "copied"
                   ? "border-accent text-accent"
-                  : "border-border text-foreground hover:border-accent hover:text-accent"
+                  : "border-border-control text-foreground hover:border-accent hover:text-accent"
               }`}
             >
               {copy.copyAction}
@@ -132,7 +132,7 @@ export function ContactSection({ copy }: { copy: ContactCopy }) {
           <a
             href="/cv.pdf"
             download
-            className="inline-flex min-h-11 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex min-h-11 items-center rounded-lg border border-border-control px-5 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
           >
             {copy.cvAction}
           </a>

@@ -384,7 +384,7 @@ export function HeroTerminal({
               key={command}
               type="button"
               onClick={() => runCommand(command)}
-              className="inline-flex min-h-11 items-center rounded-md border border-border px-3 font-mono text-[11px] text-foreground transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex min-h-11 items-center rounded-md border border-border-control px-3 font-mono text-[11px] text-foreground transition-colors hover:border-accent hover:text-accent"
             >
               {command}
             </button>

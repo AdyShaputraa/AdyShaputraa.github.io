@@ -220,8 +220,8 @@ export function Navbar({
         <div
           className={`flex items-center gap-1 rounded-full border transition-[background-color,border-color] duration-300 ease-out motion-reduce:transition-none ${
             scrolled
-              ? "h-12 border-border bg-background/90 px-2 backdrop-blur-md"
-              : "h-14 border-transparent bg-surface px-3"
+              ? "h-12 border-border-control bg-background/90 px-2 backdrop-blur-md"
+              : "h-14 border-border-control bg-surface px-3"
           }`}
         >
           <Link

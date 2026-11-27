@@ -42,6 +42,7 @@ Alasan dan alternatif dicatat di [docs/adr/0002-seo-dan-aset-berbagi.md](docs/ad
 ## Aksesibilitas dan performa
 
 - Tautan skip ke `#main`, focus ring di kedua tema, dan target `main` yang fokusabel di beranda, detail proyek, dan 404.
+- Batas kontrol (kartu proyek, tombol sekunder, panel GitHub, pill navbar) memakai token `--border-control` dengan kontras minimal 3:1 di kedua tema; `--border` tetap dekoratif. Bukti ada di [docs/kontras-warna.md](docs/kontras-warna.md).
 - Kontrol yang hanya bekerja dengan JavaScript disembunyikan tanpa JavaScript. Konten inti tetap dirender server, dengan catatan `noscript` untuk terminal dan tombol salin email.
 - Animasi gerak memakai `transform`, `opacity`, dan `clip-path` yang disepakati. Reduced motion mematikan intro boot, ketik terminal, parallax, tilt, curtain, dan progress bar.
 - Terminal hero dan visual proyek dimuat terpisah. Visual proyek tidak masuk request awal dan baru dimuat saat mendekati viewport.

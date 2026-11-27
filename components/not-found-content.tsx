@@ -6,7 +6,7 @@ function primaryLinkClass() {
 }
 
 function secondaryLinkClass() {
-  return "inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent";
+  return "inline-flex min-h-11 items-center rounded-lg border border-border-control px-4 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent";
 }
 
 export function NotFoundContent() {

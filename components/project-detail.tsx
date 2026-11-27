@@ -215,7 +215,7 @@ export function ProjectDetail({
           {nextProject ? (
             <Link
               href={localePath(locale, `/projects/${nextProject.slug}`)}
-              className="group block rounded-xl border border-border bg-surface p-6 transition-colors hover:border-accent focus-visible:border-accent sm:p-8"
+              className="group block rounded-xl border border-border-control bg-surface p-6 transition-colors hover:border-accent focus-visible:border-accent sm:p-8"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="font-mono text-xs text-muted">

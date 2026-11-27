@@ -4,6 +4,8 @@
   --background: #fafaf9;
   --surface: #ffffff;
   --border: #e7e5e4;
+  /* Control borders must reach 3:1 (WCAG 1.4.11); --border stays decorative. */
+  --border-control: #8a817c;
   --foreground: #1c1917;
   --muted: #57534e;
   --accent: #b45309;
@@ -19,6 +21,7 @@
   --background: #0c0a09;
   --surface: #1c1917;
   --border: #292524;
+  --border-control: #8a817c;
   --foreground: #fafaf9;
   --muted: #a8a29e;
   --accent: #f59e0b;
@@ -36,6 +39,7 @@
     --background: #0c0a09;
     --surface: #1c1917;
     --border: #292524;
+    --border-control: #8a817c;
     --foreground: #fafaf9;
     --muted: #a8a29e;
     --accent: #f59e0b;
@@ -54,6 +58,7 @@
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-border: var(--border);
+  --color-border-control: var(--border-control);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);

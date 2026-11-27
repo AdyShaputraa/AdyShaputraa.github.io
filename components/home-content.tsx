@@ -66,7 +66,7 @@ export function HomeContent({
               <a
                 href="/cv.pdf"
                 download
-                className="inline-flex min-h-11 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex min-h-11 items-center rounded-lg border border-border-control px-5 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
               >
                 {copy.home.hero.ctaCv}
               </a>
