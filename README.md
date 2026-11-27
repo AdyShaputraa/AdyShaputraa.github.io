@@ -3,7 +3,7 @@
 Portofolio personal **Ady Shaputra**, Fullstack Software Engineer.
 Karakter Creative & Experimental yang tetap Balanced, dengan benang merah **"works on my machine"**.
 
-Status: **Tahap 5 (Konten EN, 404, SEO) berjalan.** Hero, navbar, About, Showcase, Contact, footer, detail proyek, visual abstrak, intro boot, terminal hero interaktif, custom cursor, interaksi kartu, empat efek scroll, dan halaman 404 kustom sudah aktif.
+Status: **Tahap 6 (Rilis) berjalan.** Hero, navbar, About, Showcase, Contact, footer, detail proyek, visual abstrak, intro boot, terminal hero interaktif, custom cursor, interaksi kartu, empat efek scroll, halaman 404 kustom, SEO, dan blok GitHub sudah aktif.
 
 ## Dokumen
 
@@ -92,7 +92,9 @@ Section Contact ada di `components/contact-section.tsx`. Alamat email dirakit da
 
 ## Showcase
 
-`components/showcase-section.tsx` merender dua kartu featured dan tiga kartu grid dari `getProjectList`. Di desktop kartu featured memakai scroller horizontal dengan snap; di mobile menjadi tumpukan vertikal tanpa overflow. Seluruh kartu memakai stretched link ke halaman detail dan focus state keyboard; fokus pada kartu kedua menggeser scroller agar kartu aktif terlihat. Slot GitHub ada di `components/github-showcase-slot.tsx` dan masih tersembunyi sampai #21.
+`components/showcase-section.tsx` merender dua kartu featured dan tiga kartu grid dari `getProjectList`. Di desktop kartu featured memakai scroller horizontal dengan snap; di mobile menjadi tumpukan vertikal tanpa overflow. Seluruh kartu memakai stretched link ke halaman detail dan focus state keyboard; fokus pada kartu kedua menggeser scroller agar kartu aktif terlihat.
+
+Blok GitHub ada di `components/github-showcase.tsx`. Data diambil sekali dari REST API publik, difilter dengan allowlist `curatedRepos`, lalu di-cache di `localStorage` selama 30 menit. Hanya repo allowlist yang tampil. Saat offline, kena rate limit, atau tidak ada repo yang cocok, blok disembunyikan total dan halaman tetap normal. Loading memakai skeleton setinggi daftar final supaya tidak ada layout shift. Tidak ada token, tidak ada grafik kontribusi, dan tanpa JavaScript blok juga disembunyikan. Alasan dan alternatif dicatat di [docs/adr/0003-data-github-showcase.md](docs/adr/0003-data-github-showcase.md).
 
 ## Interaksi kartu proyek
 

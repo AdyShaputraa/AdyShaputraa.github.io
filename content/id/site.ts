@@ -1,4 +1,5 @@
 import type { SiteCopy } from "@/content/types";
+import { github } from "@/content/id/github";
 
 export const site = {
   metadata: {
@@ -143,6 +144,7 @@ export const site = {
         viewProject: "Lihat detail",
         scrollHint: "Geser untuk melihat",
       },
+      github,
       contact: {
         title: "Hubungi saya",
         body: "Ada peran, proyek, atau pertanyaan teknis? Kirim email, atau sapa lewat GitHub dan LinkedIn.",

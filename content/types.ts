@@ -10,6 +10,15 @@ export const projectSlugs = [
 ] as const;
 export type ProjectSlug = (typeof projectSlugs)[number];
 
+// The REST API has no pinned repositories, so the block reads this allowlist.
+export const curatedRepos = [
+  "AdyShaputraa.github.io",
+  "website-desa",
+  "ff-gis",
+  "ci3-fileupload",
+] as const;
+export type CuratedRepo = (typeof curatedRepos)[number];
+
 export interface TerminalHelpItem {
   command: string;
   description: string;
@@ -78,6 +87,18 @@ export interface ContactCopy {
   externalHint: string;
   noscriptHint: string;
   noscriptAction: string;
+}
+
+export interface GithubCopy {
+  label: string;
+  title: string;
+  body: string;
+  viewAll: string;
+  loading: string;
+  languageLabel: string;
+  updatedLabel: string;
+  externalHint: string;
+  descriptions: Record<CuratedRepo, string>;
 }
 
 export interface FooterCopy {
@@ -151,6 +172,7 @@ export interface SiteCopy {
     };
     sections: {
       projects: ProjectsSectionCopy;
+      github: GithubCopy;
       contact: ContactCopy;
     };
     terminal: TerminalCopy;
