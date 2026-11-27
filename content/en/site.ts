@@ -23,19 +23,22 @@ export const site = {
     menuTitle: "Menu",
   },
   home: {
-    prompt: "ady@portfolio:~$ status",
-    stageLabel: "stage 0 · foundation",
-    eyebrow: "// under construction",
-    headline: "The foundation is in place. The portfolio content comes next.",
-    body: "Next.js static export, Tailwind CSS, and automatic deployment to GitHub Pages are live. The full Hero, About, Showcase, and Contact sections arrive in the next stages.",
-    progressLink: "Track progress on GitHub",
-    stage: "Stage 0 of 6",
+    hero: {
+      headline:
+        "Specialist in writing code that runs on my laptop, but sulks on everyone else’s.",
+      subheadline:
+        "Fullstack Software Engineer · {n}+ years building enterprise systems: HR, ERP, and railway asset management.",
+      ctaProjects: "View projects",
+      ctaCv: "Download CV (Bahasa Indonesia)",
+      cvNote: "The CV file is coming soon.",
+    },
+    stage: "Stage 2 of 6",
     motto: "works on my machine",
     prototypeLabel: "Transition prototype",
     sections: {
       about: {
         title: "About me",
-        body: "The About section is being prepared. A short bio, whoami card, and tech stack arrive in Stage 2.",
+        body: "The About section is being prepared. A short bio, whoami card, and tech stack arrive soon.",
       },
       projects: {
         title: "Selected projects",
@@ -50,10 +53,10 @@ export const site = {
       user: "ady@portfolio: ~",
       whoami: "whoami",
       identity: "ady",
-      status: "status",
-      statusValue: "stage 0 · foundation",
+      status: "stack",
+      statusValue: "php · typescript · react · next",
       next: "next",
-      nextValue: "hero, about, showcase, contact",
+      nextValue: "about, projects, contact",
     },
   },
   project: {

@@ -23,19 +23,22 @@ export const site = {
     menuTitle: "Menu",
   },
   home: {
-    prompt: "ady@portfolio:~$ status",
-    stageLabel: "tahap 0 · fondasi",
-    eyebrow: "// sedang dibangun",
-    headline: "Fondasi sudah jalan. Isi portofolio menyusul.",
-    body: "Next.js static export, Tailwind CSS, dan deploy otomatis ke GitHub Pages sudah aktif. Bagian lengkap Hero, About, Showcase, dan Contact menyusul pada tahap berikutnya.",
-    progressLink: "Pantau progres di GitHub",
-    stage: "Tahap 0 dari 6",
+    hero: {
+      headline:
+        "Spesialis menulis kode yang jalan di laptop saya, tapi ngambek di laptop orang lain.",
+      subheadline:
+        "Fullstack Software Engineer · {n}+ tahun membangun sistem enterprise: HR, ERP, hingga manajemen aset perkeretaapian.",
+      ctaProjects: "Lihat proyek",
+      ctaCv: "Download CV",
+      cvNote: "File CV segera hadir.",
+    },
+    stage: "Tahap 2 dari 6",
     motto: "works on my machine",
     prototypeLabel: "Prototipe transisi",
     sections: {
       about: {
         title: "Tentang saya",
-        body: "Bagian About sedang disiapkan. Bio singkat, kartu whoami, dan tech stack menyusul di Tahap 2.",
+        body: "Bagian About sedang disiapkan. Bio singkat, kartu whoami, dan tech stack menyusul.",
       },
       projects: {
         title: "Proyek pilihan",
@@ -50,10 +53,10 @@ export const site = {
       user: "ady@portfolio: ~",
       whoami: "whoami",
       identity: "ady",
-      status: "status",
-      statusValue: "tahap 0 · fondasi",
+      status: "stack",
+      statusValue: "php · typescript · react · next",
       next: "next",
-      nextValue: "hero, about, showcase, contact",
+      nextValue: "about, projects, contact",
     },
   },
   project: {

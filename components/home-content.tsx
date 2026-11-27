@@ -3,12 +3,10 @@ import type { Locale, SiteCopy } from "@/content/types";
 import { getProject } from "@/content";
 import { PageBackground } from "@/components/page-background";
 import { SharedText } from "@/components/shared-text";
+import { getExperienceYears } from "@/lib/experience";
 import { localePath } from "@/lib/i18n";
 
-const GITHUB_EPIC_URL =
-  "https://github.com/AdyShaputraa/AdyShaputraa.github.io/issues/23";
-
-export function PlaceholderHome({
+export function HomeContent({
   copy,
   locale,
 }: {
@@ -16,38 +14,60 @@ export function PlaceholderHome({
   locale: Locale;
 }) {
   const featured = getProject(locale, "cmms-railway");
+  const years = getExperienceYears();
+  const subheadline = copy.home.hero.subheadline.replace("{n}", String(years));
+  const homePath = localePath(locale, "/");
 
   return (
     <main className="relative isolate flex min-h-dvh flex-col overflow-hidden">
       <PageBackground />
 
-      <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 pb-8 pt-24 sm:px-10 sm:pb-12 sm:pt-28">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-xs text-muted">
-          <span>{copy.home.prompt}</span>
-          <span className="inline-flex items-center gap-2">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-            {copy.home.stageLabel}
-          </span>
-        </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-6 top-44 -z-10 hidden -rotate-3 rounded border border-border bg-surface/60 px-4 py-3 font-mono text-[11px] leading-5 text-muted lg:block"
+      >
+        <pre>{`const ship = () =>\n  "works on my machine";`}</pre>
+      </div>
 
-        <div className="grid flex-1 items-center gap-14 py-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:py-20">
+      <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 pb-8 pt-24 sm:px-10 sm:pb-12 sm:pt-28">
+        <div className="grid flex-1 items-center gap-14 py-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:py-16">
           <section>
-            <p className="font-mono text-sm text-accent">{copy.home.eyebrow}</p>
-            <h1 className="mt-4 max-w-2xl text-balance text-hero font-semibold leading-[0.95] tracking-tight">
-              {copy.home.headline}
+            <h1 className="max-w-3xl text-balance text-hero font-semibold leading-[0.95] tracking-tight">
+              {copy.home.hero.headline}
             </h1>
             <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
-              {copy.home.body}
+              {subheadline}
             </p>
-            <a
-              href={GITHUB_EPIC_URL}
-              className="mt-8 inline-flex min-h-11 items-center border-b border-accent/50 font-mono text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href={`${homePath}#projects`}
+                className="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent transition-colors hover:bg-accent/90"
+              >
+                {copy.home.hero.ctaProjects}
+              </Link>
+
+              {/* TODO(#9): enable the download when public/cv.pdf exists. */}
+              <button
+                type="button"
+                disabled
+                aria-describedby="hero-cv-note"
+                title={copy.home.hero.cvNote}
+                className="inline-flex min-h-11 items-center rounded-lg border border-border px-5 text-sm font-medium text-muted disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {copy.home.hero.ctaCv}
+              </button>
+            </div>
+
+            <p
+              id="hero-cv-note"
+              className="mt-3 font-mono text-xs text-muted"
             >
-              {copy.home.progressLink}
-            </a>
+              {copy.home.hero.cvNote}
+            </p>
           </section>
 
-          <div className="w-full max-w-md justify-self-start lg:justify-self-end">
+          <div className="w-full max-w-md justify-self-start lg:self-end lg:justify-self-end">
             <aside className="overflow-hidden rounded-lg border border-border bg-surface">
               <div className="flex items-center gap-2 border-b border-border px-4 py-3">
                 <span aria-hidden="true" className="size-2 rounded-full bg-muted/40" />

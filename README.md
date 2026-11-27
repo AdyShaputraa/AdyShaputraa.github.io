@@ -3,7 +3,7 @@
 Portofolio personal **Ady Shaputra**, Fullstack Software Engineer.
 Karakter Creative & Experimental yang tetap Balanced, dengan benang merah **"works on my machine"**.
 
-Status: **Tahap 0 (fondasi) sudah jalan.** Halaman placeholder dan rute bahasa sudah ter-deploy, konten menyusul di tahap berikutnya.
+Status: **Tahap 2 (beranda) berjalan.** Hero, navbar, tema, dan rute bahasa sudah aktif. About, Showcase, dan Contact masih berupa stub.
 
 ## Dokumen
 
@@ -35,6 +35,10 @@ Prototipe transisi ada di `components/page-transition.tsx` dan `components/share
 ## Navigasi
 
 Navbar floating pill ada di `components/navbar.tsx`: mengecil setelah scroll 40 px, menandai section aktif lewat IntersectionObserver, dan menyediakan sheet mobile dengan focus trap, Esc, klik backdrop, serta penutupan saat rute berubah. Toggle tema memakai `useTheme`, toggle bahasa memakai `useLocaleSwitch`. Tombol CV masih berupa label "CV segera" sampai file PDF dari #9 tersedia. Section About, Projects, dan Contact saat ini berupa stub jujur agar tautan navigasi punya tujuan; isinya diganti di #7, #11, dan #8.
+
+## Hero
+
+Headline dan subheadline ID/EN ada di `content/id/site.ts` dan `content/en/site.ts`. Jumlah tahun pengalaman dihitung dari Desember 2018 di `lib/experience.ts` dan dibekukan saat build. Workflow deploy juga berjalan setiap awal bulan agar angka ikut bergerak tanpa edit konten. CTA proyek mengarah ke `#projects`. CTA CV masih nonaktif dengan catatan "segera" sampai file PDF dari #9 tersedia.
 
 ## Pengembangan lokal
 

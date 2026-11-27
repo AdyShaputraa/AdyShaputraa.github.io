@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PlaceholderHome } from "@/components/placeholder-home";
+import { HomeContent } from "@/components/home-content";
 import { getSiteCopy } from "@/content";
 import { buildPageMetadata } from "@/lib/metadata";
 
@@ -13,5 +13,5 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function HomePage() {
-  return <PlaceholderHome copy={copy} locale="en" />;
+  return <HomeContent copy={copy} locale="en" />;
 }

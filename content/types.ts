@@ -49,12 +49,13 @@ export interface SiteCopy {
   };
   nav: NavCopy;
   home: {
-    prompt: string;
-    stageLabel: string;
-    eyebrow: string;
-    headline: string;
-    body: string;
-    progressLink: string;
+    hero: {
+      headline: string;
+      subheadline: string;
+      ctaProjects: string;
+      ctaCv: string;
+      cvNote: string;
+    };
     stage: string;
     motto: string;
     prototypeLabel: string;
