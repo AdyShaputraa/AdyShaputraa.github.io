@@ -3,7 +3,7 @@
 Portofolio personal **Ady Shaputra**, Fullstack Software Engineer.
 Karakter Creative & Experimental yang tetap Balanced, dengan benang merah **"works on my machine"**.
 
-Status: **Tahap 0 (fondasi) sudah jalan.** Halaman placeholder ter-deploy, konten menyusul di tahap berikutnya.
+Status: **Tahap 0 (fondasi) sudah jalan.** Halaman placeholder dan rute bahasa sudah ter-deploy, konten menyusul di tahap berikutnya.
 
 ## Dokumen
 
@@ -19,6 +19,14 @@ Tidak ada API route, middleware, atau fitur server-only. Seluruh situs adalah fi
 ## Tema
 
 Tema mengikuti preferensi sistem pada kunjungan pertama. Skrip kecil di `<head>` membaca `localStorage` lalu `prefers-color-scheme` sebelum render, jadi tidak ada kedipan tema salah. Pilihan pengguna disimpan dan dipakai pada kunjungan berikutnya. Hook `useTheme` tersedia di `lib/use-theme.ts`; tombol toggle masuk ke #5. Token warna dan hasil uji kontras ada di [docs/kontras-warna.md](docs/kontras-warna.md).
+
+## Bahasa
+
+- `/` untuk Indonesia dan `/en/` untuk English. Tidak ada deteksi bahasa browser dan tidak ada redirect otomatis.
+- Konten dipisah per bahasa di `content/id/` dan `content/en/`, dengan skema di `content/types.ts`. Terjemahan atau slug yang hilang gagal type-check.
+- Setiap halaman mengatur `lang`, canonical, dan `hreflang` (`id`, `en`, `x-default`).
+- `useLocaleSwitch` di `lib/use-locale-switch.ts` menyimpan preferensi dan mempertahankan path aktif, termasuk slug proyek. Tombolnya masuk ke #5.
+- Halaman detail proyek saat ini memakai scaffold minimal; konten lengkap menyusul di #10 dan #12.
 
 ## Pengembangan lokal
 
@@ -38,12 +46,12 @@ Setelan sekali jalan di repo: **Settings → Pages → Source → GitHub Actions
 ## Struktur folder
 
 ```text
-app/          rute dan layout Next.js
-components/   komponen UI
-content/      konten bilingual
-lib/          utilitas dan tipe bersama
+app/          rute dan root layout per bahasa, termasuk detail proyek
+components/   komponen UI bersama
+content/      konten bilingual dan skema bertipe
+lib/          utilitas i18n, metadata, dan tema
 public/       aset statis
-docs/         spesifikasi
+docs/         spesifikasi dan catatan
 ```
 
 ## Tahapan

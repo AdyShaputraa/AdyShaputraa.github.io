@@ -1,40 +1,37 @@
-export default function Home() {
+import type { SiteCopy } from "@/content/types";
+import { PageBackground } from "@/components/page-background";
+
+const GITHUB_EPIC_URL =
+  "https://github.com/AdyShaputraa/AdyShaputraa.github.io/issues/23";
+
+export function PlaceholderHome({ copy }: { copy: SiteCopy }) {
   return (
     <main className="relative isolate flex min-h-dvh flex-col overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-40 -z-10 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(closest-side,var(--accent-soft),transparent)]"
-      />
+      <PageBackground />
 
       <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 py-8 sm:px-10 sm:py-12">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-xs text-muted">
-          <span>ady@portfolio:~$ status</span>
+          <span>{copy.home.prompt}</span>
           <span className="inline-flex items-center gap-2">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-            tahap 0 · fondasi
+            {copy.home.stageLabel}
           </span>
         </div>
 
         <div className="grid flex-1 items-center gap-14 py-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:py-20">
           <section>
-            <p className="font-mono text-sm text-accent">// sedang dibangun</p>
+            <p className="font-mono text-sm text-accent">{copy.home.eyebrow}</p>
             <h1 className="mt-4 max-w-2xl text-balance text-hero font-semibold leading-[0.95] tracking-tight">
-              Fondasi sudah jalan. Isi portofolio menyusul.
+              {copy.home.headline}
             </h1>
             <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
-              Next.js static export, Tailwind CSS, dan deploy otomatis ke GitHub
-              Pages sudah aktif. Hero, About, Showcase, dan Contact dikerjakan
-              pada tahap berikutnya.
+              {copy.home.body}
             </p>
             <a
-              href="https://github.com/AdyShaputraa/AdyShaputraa.github.io/issues/23"
+              href={GITHUB_EPIC_URL}
               className="mt-8 inline-flex min-h-11 items-center border-b border-accent/50 font-mono text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
             >
-              Pantau progres di GitHub
+              {copy.home.progressLink}
             </a>
           </section>
 
@@ -44,35 +41,35 @@ export default function Home() {
               <span aria-hidden="true" className="size-2 rounded-full bg-muted/40" />
               <span aria-hidden="true" className="size-2 rounded-full bg-accent/70" />
               <span className="ml-2 font-mono text-[11px] text-muted">
-                ady@portfolio: ~
+                {copy.home.terminal.user}
               </span>
             </div>
             <div className="space-y-4 px-4 py-5 font-mono text-[13px] leading-6">
               <p>
                 <span className="text-accent">$</span>{" "}
-                <span className="text-foreground">whoami</span>
+                <span className="text-foreground">{copy.home.terminal.whoami}</span>
                 <br />
-                <span className="text-muted">ady</span>
+                <span className="text-muted">{copy.home.terminal.identity}</span>
               </p>
               <p>
                 <span className="text-accent">$</span>{" "}
-                <span className="text-foreground">status</span>
+                <span className="text-foreground">{copy.home.terminal.status}</span>
                 <br />
-                <span className="text-muted">tahap 0 · fondasi</span>
+                <span className="text-muted">{copy.home.terminal.statusValue}</span>
               </p>
               <p>
                 <span className="text-accent">$</span>{" "}
-                <span className="text-foreground">next</span>
+                <span className="text-foreground">{copy.home.terminal.next}</span>
                 <br />
-                <span className="text-muted">hero, about, showcase, contact</span>
+                <span className="text-muted">{copy.home.terminal.nextValue}</span>
               </p>
             </div>
           </aside>
         </div>
 
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5 font-mono text-xs text-muted">
-          <span>Tahap 0 dari 6</span>
-          <span>works on my machine</span>
+          <span>{copy.home.stage}</span>
+          <span>{copy.home.motto}</span>
         </footer>
       </div>
     </main>
