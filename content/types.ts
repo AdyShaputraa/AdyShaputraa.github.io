@@ -25,6 +25,34 @@ export interface SectionCopy {
   body: string;
 }
 
+export interface StackGroup {
+  label: string;
+  items: string[];
+}
+
+export interface AboutCopy {
+  title: string;
+  bio: string;
+  statsTitle: string;
+  whoami: {
+    title: string;
+    user: string;
+    lines: { command: string; value: string }[];
+  };
+  stats: {
+    years: { label: string; caption: string };
+    projects: { label: string; items: string[] };
+    cmms: { label: string; items: string[] };
+  };
+  stack: {
+    professionalTitle: string;
+    groups: StackGroup[];
+    levelingTitle: string;
+    levelingNote: string;
+    levelingGroups: StackGroup[];
+  };
+}
+
 export interface NavCopy {
   mainLabel: string;
   about: string;
@@ -48,6 +76,7 @@ export interface SiteCopy {
     description: string;
   };
   nav: NavCopy;
+  about: AboutCopy;
   home: {
     hero: {
       headline: string;
@@ -60,7 +89,6 @@ export interface SiteCopy {
     motto: string;
     prototypeLabel: string;
     sections: {
-      about: SectionCopy;
       projects: SectionCopy;
       contact: SectionCopy;
     };

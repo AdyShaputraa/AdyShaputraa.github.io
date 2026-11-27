@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Locale, SiteCopy } from "@/content/types";
 import { getProject } from "@/content";
+import { AboutSection } from "@/components/about-section";
 import { PageBackground } from "@/components/page-background";
 import { SharedText } from "@/components/shared-text";
 import { getExperienceYears } from "@/lib/experience";
@@ -101,22 +102,7 @@ export function HomeContent({
           </div>
         </div>
 
-        <section
-          id="about"
-          className="flex min-h-[70vh] scroll-mt-24 flex-col justify-center border-t border-border py-16 sm:py-24"
-        >
-          <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
-            <div>
-              <p className="font-mono text-sm text-accent">// about</p>
-              <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-                {copy.home.sections.about.title}
-              </h2>
-            </div>
-            <p className="max-w-xl self-end text-pretty leading-relaxed text-muted">
-              {copy.home.sections.about.body}
-            </p>
-          </div>
-        </section>
+        <AboutSection copy={copy.about} years={years} />
 
         <section
           id="projects"

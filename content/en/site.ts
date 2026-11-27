@@ -22,6 +22,104 @@ export const site = {
     closeMenu: "Close menu",
     menuTitle: "Menu",
   },
+  about: {
+    title: "About me",
+    bio: "I am a fullstack software engineer building internal systems for operational needs: HR, ERP, railway asset management, and document management. I work across PHP/CodeIgniter and JavaScript/TypeScript with React/Next.js, connecting APIs, relational databases, and Microsoft Dynamics 365 Business Central. I usually work across requirements analysis, implementation, SIT/UAT, and user support.",
+    statsTitle: "At a glance",
+    whoami: {
+      title: "whoami",
+      user: "ady@portfolio: ~",
+      lines: [
+        { command: "whoami", value: "ady" },
+        { command: "focus", value: "enterprise systems, internal tools" },
+        { command: "stack", value: "php · typescript · react" },
+        { command: "learning", value: "node · docker · ci/cd" },
+      ],
+    },
+    stats: {
+      years: {
+        label: "years of experience",
+        caption: "Since December 2018",
+      },
+      projects: {
+        label: "enterprise projects",
+        items: [
+          "HCIS",
+          "E-Document",
+          "Business Central",
+          "CMMS Railway",
+          "CMMS LRT Jakarta",
+        ],
+      },
+      cmms: {
+        label: "CMMS installations",
+        items: [
+          "LRT Palembang",
+          "MRT Jakarta",
+          "Balai Perawatan Kereta Api Madiun",
+          "SkyTrain APMS",
+          "LRT Jakarta",
+        ],
+      },
+    },
+    stack: {
+      professionalTitle: "Professional",
+      groups: [
+        {
+          label: "Languages & frameworks",
+          items: [
+            "PHP",
+            "CodeIgniter 3",
+            "JavaScript",
+            "TypeScript",
+            "React",
+            "Next.js",
+            "Bootstrap",
+            "Tailwind CSS",
+          ],
+        },
+        {
+          label: "Data & APIs",
+          items: [
+            "RESTful API",
+            "TanStack Query",
+            "OData",
+            "MySQL",
+            "Microsoft SQL Server",
+          ],
+        },
+        {
+          label: "Enterprise",
+          items: ["Dynamics 365 Business Central", "C/AL"],
+        },
+        {
+          label: "Operations & testing",
+          items: ["Nginx", "PHP-FPM", "Git", "SIT", "UAT"],
+        },
+      ],
+      levelingTitle: "Currently leveling up",
+      levelingNote:
+        "Learning and used for experiments, not production experience yet.",
+      levelingGroups: [
+        {
+          label: "Backend",
+          items: ["Node.js", "Express.js", "Drizzle ORM"],
+        },
+        {
+          label: "Data & infrastructure",
+          items: ["MinIO", "Redis", "Valkey"],
+        },
+        {
+          label: "Messaging & jobs",
+          items: ["MQTT", "BullMQ"],
+        },
+        {
+          label: "Quality & delivery",
+          items: ["Jest", "SonarQube", "Docker", "PM2", "CI/CD"],
+        },
+      ],
+    },
+  },
   home: {
     hero: {
       headline:
@@ -36,10 +134,6 @@ export const site = {
     motto: "works on my machine",
     prototypeLabel: "Transition prototype",
     sections: {
-      about: {
-        title: "About me",
-        body: "The About section is being prepared. A short bio, whoami card, and tech stack arrive soon.",
-      },
       projects: {
         title: "Selected projects",
         body: "The project showcase is being prepared. The card below opens a project detail to test the page transition.",
