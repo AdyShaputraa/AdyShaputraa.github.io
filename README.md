@@ -3,7 +3,7 @@
 Portofolio personal **Ady Shaputra**, Fullstack Software Engineer.
 Karakter Creative & Experimental yang tetap Balanced, dengan benang merah **"works on my machine"**.
 
-Status: **Tahap 3 (data proyek) berjalan.** Hero, navbar, About, Contact, dan footer sudah aktif. Data lima proyek sudah lengkap di ID/EN; Showcase dan halaman detail masih memakai tampilan sementara.
+Status: **Tahap 3 (Showcase) berjalan.** Hero, navbar, About, Showcase, Contact, dan footer sudah aktif. Halaman detail proyek masih memakai tampilan sementara.
 
 ## Dokumen
 
@@ -34,7 +34,7 @@ Prototipe transisi ada di `components/page-transition.tsx` dan `components/share
 
 ## Navigasi
 
-Navbar floating pill ada di `components/navbar.tsx`: mengecil setelah scroll 40 px, menandai section aktif lewat IntersectionObserver, dan menyediakan sheet mobile dengan focus trap, Esc, klik backdrop, serta penutupan saat rute berubah. Toggle tema memakai `useTheme`, toggle bahasa memakai `useLocaleSwitch`. Tombol CV mengunduh `public/cv.pdf`. Section Projects masih berupa stub jujur agar tautan navigasi punya tujuan; isinya diganti di #11. Contact dan footer sudah final untuk Tahap 2 (#8).
+Navbar floating pill ada di `components/navbar.tsx`: mengecil setelah scroll 40 px, menandai section aktif lewat IntersectionObserver, dan menyediakan sheet mobile dengan focus trap, Esc, klik backdrop, serta penutupan saat rute berubah. Toggle tema memakai `useTheme`, toggle bahasa memakai `useLocaleSwitch`. Tombol CV mengunduh `public/cv.pdf`. Showcase sudah aktif dari data #10; halaman detail proyek masih scaffold sampai #12.
 
 ## Hero
 
@@ -50,7 +50,11 @@ Section Contact ada di `components/contact-section.tsx`. Alamat email dirakit da
 
 ## Data proyek
 
-`content/id/projects.ts` dan `content/en/projects.ts` memuat lima proyek dengan skema yang sama dari `ProjectCopy`: tahun, role, `featured`, urutan, tagline, overview, ringkasan role, responsibilities, tiga fitur utama, tech stack, kunci visual abstrak, dan proyek berikutnya. `getProject` menambahkan slug dan nomor, sedangkan `getProjectList` mengembalikan urutan untuk Showcase. Tidak ada nama perusahaan internal atau metrik dampak tanpa sumber. Nama klien CMMS diambil dari CV dan masih menunggu konfirmasi akhir di #9.
+`content/id/projects.ts` dan `content/en/projects.ts` memuat lima proyek dengan skema yang sama dari `ProjectCopy`: tahun, role, `featured`, urutan, tagline, overview, ringkasan role, responsibilities, tiga fitur utama, tech stack, kunci visual abstrak, dan proyek berikutnya. `getProject` menambahkan slug dan nomor, sedangkan `getProjectList` mengembalikan urutan untuk Showcase. Tidak ada nama perusahaan internal atau metrik dampak tanpa sumber. Nama klien CMMS diambil dari CV dan sudah dikonfirmasi di #9.
+
+## Showcase
+
+`components/showcase-section.tsx` merender dua kartu featured dan tiga kartu grid dari `getProjectList`. Di desktop kartu featured memakai scroller horizontal dengan snap; di mobile menjadi tumpukan vertikal tanpa overflow. Seluruh kartu memakai stretched link ke halaman detail dan focus state keyboard; fokus pada kartu kedua menggeser scroller agar kartu aktif terlihat. Slot GitHub ada di `components/github-showcase-slot.tsx` dan masih tersembunyi sampai #21. Visual abstrak dan interaksi tilt/reveal menyusul di #13 dan #17.
 
 ## Pengembangan lokal
 

@@ -1,10 +1,9 @@
 import Link from "next/link";
 import type { Locale, SiteCopy } from "@/content/types";
-import { getProject } from "@/content";
 import { AboutSection } from "@/components/about-section";
 import { ContactSection } from "@/components/contact-section";
 import { PageBackground } from "@/components/page-background";
-import { SharedText } from "@/components/shared-text";
+import { ShowcaseSection } from "@/components/showcase-section";
 import { SiteFooter } from "@/components/site-footer";
 import { getExperienceYears } from "@/lib/experience";
 import { localePath } from "@/lib/i18n";
@@ -16,7 +15,6 @@ export function HomeContent({
   copy: SiteCopy;
   locale: Locale;
 }) {
-  const featured = getProject(locale, "cmms-railway");
   const years = getExperienceYears();
   const subheadline = copy.home.hero.subheadline.replace("{n}", String(years));
   const homePath = localePath(locale, "/");
@@ -96,52 +94,7 @@ export function HomeContent({
 
         <AboutSection copy={copy.about} years={years} />
 
-        <section
-          id="projects"
-          className="flex min-h-[70vh] scroll-mt-24 flex-col justify-center border-t border-border py-16 sm:py-24"
-        >
-          <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
-            <div>
-              <p className="font-mono text-sm text-accent">// projects</p>
-              <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-                {copy.home.sections.projects.title}
-              </h2>
-            </div>
-            <p className="max-w-xl self-end text-pretty leading-relaxed text-muted">
-              {copy.home.sections.projects.body}
-            </p>
-          </div>
-
-          {featured ? (
-            <div className="mt-10 max-w-2xl">
-              <p className="font-mono text-[11px] text-muted">
-                {copy.home.prototypeLabel}
-              </p>
-              <Link
-                href={localePath(locale, `/projects/${featured.slug}`)}
-                className="group mt-2 flex min-h-11 items-center gap-5 rounded-lg border border-border bg-surface px-5 py-4 transition-colors hover:border-accent"
-              >
-                <SharedText
-                  layoutId={`project-number-${featured.slug}`}
-                  className="font-mono text-sm text-accent"
-                >
-                  {featured.number}
-                </SharedText>
-                <span className="min-w-0">
-                  <SharedText
-                    layoutId={`project-title-${featured.slug}`}
-                    className="block text-base font-medium leading-snug text-foreground"
-                  >
-                    {featured.title}
-                  </SharedText>
-                  <span className="mt-1 block font-mono text-xs text-muted">
-                    {featured.year} · {featured.role}
-                  </span>
-                </span>
-              </Link>
-            </div>
-          ) : null}
-        </section>
+        <ShowcaseSection locale={locale} copy={copy} />
 
         <ContactSection copy={copy.home.sections.contact} />
 

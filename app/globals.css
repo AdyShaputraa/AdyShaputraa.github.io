@@ -77,6 +77,14 @@ body {
   background-size: 160px 160px;
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 ::selection {
   background-color: var(--accent);
   color: var(--on-accent);

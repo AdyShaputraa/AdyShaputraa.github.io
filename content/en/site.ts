@@ -129,11 +129,16 @@ export const site = {
       ctaProjects: "View projects",
       ctaCv: "Download CV (Bahasa Indonesia)",
     },
-    prototypeLabel: "Transition prototype",
     sections: {
       projects: {
         title: "Selected projects",
-        body: "The project showcase is being prepared. The card below opens a project detail to test the page transition.",
+        body: "Two projects that best show how I work, plus three internal systems that form the foundation.",
+        featuredLabel: "Featured projects",
+        gridLabel: "More projects",
+        featuresLabel: "Focus",
+        stackLabel: "Stack",
+        viewProject: "View case",
+        scrollHint: "Scroll to explore",
       },
       contact: {
         title: "Get in touch",

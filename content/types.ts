@@ -25,6 +25,15 @@ export interface SectionCopy {
   body: string;
 }
 
+export interface ProjectsSectionCopy extends SectionCopy {
+  featuredLabel: string;
+  gridLabel: string;
+  featuresLabel: string;
+  stackLabel: string;
+  viewProject: string;
+  scrollHint: string;
+}
+
 export interface ContactCopy {
   title: string;
   body: string;
@@ -104,9 +113,8 @@ export interface SiteCopy {
       ctaProjects: string;
       ctaCv: string;
     };
-    prototypeLabel: string;
     sections: {
-      projects: SectionCopy;
+      projects: ProjectsSectionCopy;
       contact: ContactCopy;
     };
     terminal: TerminalCopy;

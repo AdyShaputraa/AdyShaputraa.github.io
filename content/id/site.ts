@@ -129,11 +129,16 @@ export const site = {
       ctaProjects: "Lihat proyek",
       ctaCv: "Download CV",
     },
-    prototypeLabel: "Prototipe transisi",
     sections: {
       projects: {
         title: "Proyek pilihan",
-        body: "Showcase proyek sedang disiapkan. Kartu di bawah membuka detail proyek untuk menguji transisi halaman.",
+        body: "Dua proyek yang paling menggambarkan cara saya bekerja, ditambah tiga sistem internal yang menjadi fondasinya.",
+        featuredLabel: "Proyek utama",
+        gridLabel: "Proyek lain",
+        featuresLabel: "Fokus",
+        stackLabel: "Stack",
+        viewProject: "Lihat detail",
+        scrollHint: "Geser untuk melihat",
       },
       contact: {
         title: "Hubungi saya",
