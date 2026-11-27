@@ -206,6 +206,26 @@ html[data-intro="play"] .boot-intro {
   color: var(--on-accent);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  html[data-custom-cursor="on"] body,
+  html[data-custom-cursor="on"] a,
+  html[data-custom-cursor="on"] button,
+  html[data-custom-cursor="on"] [role="button"],
+  html[data-custom-cursor="on"] summary {
+    cursor: none;
+  }
+
+  html[data-custom-cursor="on"] input,
+  html[data-custom-cursor="on"] textarea,
+  html[data-custom-cursor="on"] [contenteditable="true"] {
+    cursor: text;
+  }
+
+  html[data-custom-cursor="on"] select {
+    cursor: default;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;

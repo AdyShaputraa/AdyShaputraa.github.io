@@ -44,7 +44,10 @@ function FeaturedProjectCard({
   copy: ProjectsSectionCopy;
 }) {
   return (
-    <article className="group relative flex flex-col justify-between rounded-xl border border-border bg-surface p-6 transition-colors hover:border-accent focus-within:border-accent sm:p-8 lg:w-[80%] lg:shrink-0 lg:snap-start">
+    <article
+      data-cursor="view"
+      className="group relative flex flex-col justify-between rounded-xl border border-border bg-surface p-6 transition-colors hover:border-accent focus-within:border-accent sm:p-8 lg:w-[80%] lg:shrink-0 lg:snap-start"
+    >
       <div>
         <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
           <SharedText
@@ -117,7 +120,10 @@ function GridProjectCard({
   copy: ProjectsSectionCopy;
 }) {
   return (
-    <article className="group relative flex flex-col justify-between rounded-lg border border-border bg-surface p-5 transition-colors hover:border-accent focus-within:border-accent">
+    <article
+      data-cursor="view"
+      className="group relative flex flex-col justify-between rounded-lg border border-border bg-surface p-5 transition-colors hover:border-accent focus-within:border-accent"
+    >
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted">
           <SharedText

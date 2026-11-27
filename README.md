@@ -3,7 +3,7 @@
 Portofolio personal **Ady Shaputra**, Fullstack Software Engineer.
 Karakter Creative & Experimental yang tetap Balanced, dengan benang merah **"works on my machine"**.
 
-Status: **Tahap 4 (Interaksi) berjalan.** Hero, navbar, About, Showcase, Contact, footer, detail proyek, visual abstrak, intro boot, dan terminal hero interaktif sudah aktif.
+Status: **Tahap 4 (Interaksi) berjalan.** Hero, navbar, About, Showcase, Contact, footer, detail proyek, visual abstrak, intro boot, terminal hero interaktif, dan custom cursor sudah aktif.
 
 ## Dokumen
 
@@ -45,6 +45,12 @@ Headline dan subheadline ID/EN ada di `content/id/site.ts` dan `content/en/site.
 `components/hero-terminal.tsx` adalah terminal interaktif di hero, dimuat terpisah lewat `components/hero-terminal-slot.tsx` dengan `next/dynamic` dan `ssr: false`. Perintah yang tersedia: `help`, `whoami`, `projects`, `contact`, `cv`, `theme [dark|light]`, `lang [id|en]`, dan `clear`. `projects` menautkan ke halaman detail sesuai bahasa aktif, `cv` mengunduh `public/cv.pdf`, `theme` memakai `useTheme`, dan `lang` menyimpan preferensi lalu berpindah bahasa. Tanpa argumen, `theme` dan `lang` berganti ke nilai berikutnya.
 
 Output memakai `role="log"` dengan `aria-live="polite"` dan bisa difokuskan untuk digulir. Di desktop, perintah diketik lewat input; di bawah breakpoint `md`, input disembunyikan dan diganti delapan chip perintah yang bisa di-tap. Tidak ada focus trap: Tab berjalan dari log ke chip, lalu keluar ke section berikutnya. Animasi mengetik awal memakai CSS dan dimatikan oleh `prefers-reduced-motion`. Tanpa JavaScript, fallback menampilkan prompt dan catatan bahwa semua informasi tetap ada di section Tentang, Proyek, dan Kontak.
+
+## Custom cursor
+
+`components/custom-cursor.tsx` dipasang sekali di `components/document.tsx`. Cursor hanya aktif saat `(hover: hover) and (pointer: fine)`; atribut `data-custom-cursor` di `<html>` menyembunyikan cursor bawaan, sementara input teks tetap memakai cursor `text`. Dot dan ring mengikuti pointer lewat Motion values dan spring, tanpa render ulang React di setiap gerakan.
+
+Ring membesar dan memakai warna aksen saat hover tautan atau tombol. Kartu proyek diberi `data-cursor="view"` sehingga muncul label **View**. Semua elemen cursor memakai `pointer-events: none`. Saat `prefers-reduced-motion`, posisi memakai nilai langsung tanpa spring dan transisi dimatikan. Di perangkat sentuh atau tanpa JavaScript, atribut tidak dipasang dan cursor bawaan tetap dipakai. Listener `pointermove`, `pointerleave`, dan `blur` dibersihkan saat unmount atau saat media query berubah.
 
 ## Intro boot
 
