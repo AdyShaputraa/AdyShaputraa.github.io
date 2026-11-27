@@ -23,8 +23,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildPageMetadata({
     locale: "id",
     path: `/projects/${project.slug}`,
-    title: `${project.title} | Ady Shaputra`,
+    title: project.title,
     description: project.tagline,
+    type: "article",
   });
 }
 

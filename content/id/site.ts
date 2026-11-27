@@ -4,7 +4,7 @@ export const site = {
   metadata: {
     title: "Ady Shaputra | Fullstack Software Engineer",
     description:
-      "Portofolio Ady Shaputra, fullstack software engineer. Situs sedang dibangun bertahap.",
+      "Portofolio Ady Shaputra, fullstack software engineer yang membangun sistem enterprise: HR, ERP, dan manajemen aset perkeretaapian.",
   },
   nav: {
     mainLabel: "Navigasi utama",

@@ -4,7 +4,7 @@ export const site = {
   metadata: {
     title: "Ady Shaputra | Fullstack Software Engineer",
     description:
-      "Portfolio of Ady Shaputra, fullstack software engineer. The site is being built in stages.",
+      "Portfolio of Ady Shaputra, fullstack software engineer building enterprise systems: HR, ERP, and railway asset management.",
   },
   nav: {
     mainLabel: "Main navigation",

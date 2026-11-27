@@ -10,6 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/",
   title: copy.metadata.title,
   description: copy.metadata.description,
+  absoluteTitle: true,
 });
 
 export default function HomePage() {

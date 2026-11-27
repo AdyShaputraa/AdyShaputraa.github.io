@@ -28,6 +28,17 @@ Tema mengikuti preferensi sistem pada kunjungan pertama. Skrip kecil di `<head>`
 - `useLocaleSwitch` di `lib/use-locale-switch.ts` menyimpan preferensi dan mempertahankan path aktif, termasuk slug proyek. Tombolnya masuk ke #5.
 - Halaman detail proyek sudah lengkap dan memakai data dari #10.
 
+## SEO dan aset berbagi
+
+- Title memakai template `%s | Ady Shaputra`; beranda memakai title absolut. Deskripsi berbeda per bahasa dan per proyek.
+- Setiap halaman punya canonical absolut, `hreflang` `id`/`en`/`x-default`, Open Graph, dan Twitter card `summary_large_image`.
+- Gambar OG 1200x630 ada di `public/og/og-id.png` dan `public/og/og-en.png`, dibuat dari identitas terminal situs. Jalankan `npm run assets` bila teks atau warna OG berubah; skrip ini juga menghasilkan icon 192 dan 512.
+- `app/sitemap.ts` menghasilkan 12 URL absolut (beranda dan lima proyek di dua bahasa) dengan `hreflang` per entri. `app/robots.txt` menunjuk ke sitemap. Keduanya dirender sekali saat build.
+- JSON-LD `Person` dirender di root layout dengan tautan GitHub, LinkedIn, dan tech stack yang benar-benar dipakai. Halaman 404 tetap `noindex` dan tidak masuk sitemap.
+- `public/site.webmanifest` menyediakan nama aplikasi dan icon 192/512, berdampingan dengan favicon.ico, icon.svg, dan apple-icon.png.
+
+Alasan dan alternatif dicatat di [docs/adr/0002-seo-dan-aset-berbagi.md](docs/adr/0002-seo-dan-aset-berbagi.md).
+
 ## Transisi
 
 Prototipe transisi ada di `components/page-transition.tsx` dan `components/shared-text.tsx`. Beranda ke detail memakai curtain amber 600 ms dan shared element judul serta nomor lewat `layoutId`. Navigasi setingkat memakai fade. Reduced motion memakai crossfade tanpa curtain. Alasan, alternatif, dan risikonya dicatat di [docs/adr/0001-page-transitions.md](docs/adr/0001-page-transitions.md).
@@ -110,6 +121,7 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build    # static export ke folder out/
 npm run preview  # menyajikan out/ secara lokal
+npm run assets   # membuat ulang OG image dan app icon
 ```
 
 > Catatan Windows: `npm run preview` bisa menampilkan 404 untuk file RSC `__next.!...` saat prefetch. Itu bug static export Next.js di Windows ([#85374](https://github.com/vercel/next.js/issues/85374)); build deploy berjalan di Linux dan tidak terkena.
