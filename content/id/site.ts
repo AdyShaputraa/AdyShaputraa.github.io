@@ -171,10 +171,27 @@ export const site = {
   },
   project: {
     label: "// proyek",
-    backHome: "Kembali ke beranda",
-    draftNotice:
-      "Halaman detail proyek sedang disiapkan. Ringkasan lengkap menyusul pada Tahap 3.",
+    backToProjects: "Kembali ke proyek",
     yearLabel: "Tahun",
     roleLabel: "Role",
+    overviewLabel: "Ringkasan",
+    responsibilitiesLabel: "Tanggung jawab",
+    featuresLabel: "Fitur utama",
+    stackLabel: "Tech stack",
+    visualLabel: "Visual",
+    visualDescriptions: {
+      "work-order-graph":
+        "Alur work order dengan node aset dan laporan gangguan.",
+      "component-tree":
+        "Pohon komponen antarmuka CMMS dalam wireframe abstrak.",
+      "module-grid":
+        "Grid modul administrasi SDM dalam satu sistem.",
+      "document-flow":
+        "Alur dokumen dan persetujuan internal.",
+      "module-tiles":
+        "Ubin modul ERP yang saling terhubung.",
+    },
+    nextProjectLabel: "Proyek berikutnya",
+    nextProjectCta: "Buka proyek",
   },
 } satisfies SiteCopy;

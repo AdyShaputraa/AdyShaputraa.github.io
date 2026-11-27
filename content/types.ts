@@ -122,10 +122,17 @@ export interface SiteCopy {
   footer: FooterCopy;
   project: {
     label: string;
-    backHome: string;
-    draftNotice: string;
+    backToProjects: string;
     yearLabel: string;
     roleLabel: string;
+    overviewLabel: string;
+    responsibilitiesLabel: string;
+    featuresLabel: string;
+    stackLabel: string;
+    visualLabel: string;
+    visualDescriptions: Record<ProjectVisual, string>;
+    nextProjectLabel: string;
+    nextProjectCta: string;
   };
 }
 

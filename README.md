@@ -3,7 +3,7 @@
 Portofolio personal **Ady Shaputra**, Fullstack Software Engineer.
 Karakter Creative & Experimental yang tetap Balanced, dengan benang merah **"works on my machine"**.
 
-Status: **Tahap 3 (Showcase) berjalan.** Hero, navbar, About, Showcase, Contact, dan footer sudah aktif. Halaman detail proyek masih memakai tampilan sementara.
+Status: **Tahap 3 (Showcase & detail) berjalan.** Hero, navbar, About, Showcase, Contact, footer, dan detail proyek sudah aktif. Visual abstrak dasar sudah ada; polish animasi dan lazy load menyusul di #13.
 
 ## Dokumen
 
@@ -34,7 +34,7 @@ Prototipe transisi ada di `components/page-transition.tsx` dan `components/share
 
 ## Navigasi
 
-Navbar floating pill ada di `components/navbar.tsx`: mengecil setelah scroll 40 px, menandai section aktif lewat IntersectionObserver, dan menyediakan sheet mobile dengan focus trap, Esc, klik backdrop, serta penutupan saat rute berubah. Toggle tema memakai `useTheme`, toggle bahasa memakai `useLocaleSwitch`. Tombol CV mengunduh `public/cv.pdf`. Showcase sudah aktif dari data #10; halaman detail proyek masih scaffold sampai #12.
+Navbar floating pill ada di `components/navbar.tsx`: mengecil setelah scroll 40 px, menandai section aktif lewat IntersectionObserver, dan menyediakan sheet mobile dengan focus trap, Esc, klik backdrop, serta penutupan saat rute berubah. Toggle tema memakai `useTheme`, toggle bahasa memakai `useLocaleSwitch`. Tombol CV mengunduh `public/cv.pdf`. Showcase dan halaman detail proyek sudah aktif.
 
 ## Hero
 
@@ -54,7 +54,11 @@ Section Contact ada di `components/contact-section.tsx`. Alamat email dirakit da
 
 ## Showcase
 
-`components/showcase-section.tsx` merender dua kartu featured dan tiga kartu grid dari `getProjectList`. Di desktop kartu featured memakai scroller horizontal dengan snap; di mobile menjadi tumpukan vertikal tanpa overflow. Seluruh kartu memakai stretched link ke halaman detail dan focus state keyboard; fokus pada kartu kedua menggeser scroller agar kartu aktif terlihat. Slot GitHub ada di `components/github-showcase-slot.tsx` dan masih tersembunyi sampai #21. Visual abstrak dan interaksi tilt/reveal menyusul di #13 dan #17.
+`components/showcase-section.tsx` merender dua kartu featured dan tiga kartu grid dari `getProjectList`. Di desktop kartu featured memakai scroller horizontal dengan snap; di mobile menjadi tumpukan vertikal tanpa overflow. Seluruh kartu memakai stretched link ke halaman detail dan focus state keyboard; fokus pada kartu kedua menggeser scroller agar kartu aktif terlihat. Slot GitHub ada di `components/github-showcase-slot.tsx` dan masih tersembunyi sampai #21. Visual abstrak per proyek ada di `components/project-visual.tsx`; animasi dan lazy load polish menyusul di #13, interaksi tilt/reveal di #17.
+
+## Detail proyek
+
+`components/project-detail.tsx` merender header, Overview, Role, Responsibilities, tiga fitur utama, Tech stack, visual abstrak, dan navigasi proyek berikutnya. Metadata title dan description dibuat per proyek di kedua bahasa. Tautan kembali mengarah ke Showcase dengan bahasa aktif, dan proyek terakhir kembali ke proyek pertama. Visual memakai SVG inline dengan `aria-hidden` dan caption teks yang sesuai.
 
 ## Pengembangan lokal
 

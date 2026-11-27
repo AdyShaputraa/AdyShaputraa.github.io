@@ -171,10 +171,27 @@ export const site = {
   },
   project: {
     label: "// project",
-    backHome: "Back to home",
-    draftNotice:
-      "The project detail page is being prepared. The full write-up arrives in Stage 3.",
+    backToProjects: "Back to projects",
     yearLabel: "Year",
     roleLabel: "Role",
+    overviewLabel: "Overview",
+    responsibilitiesLabel: "Responsibilities",
+    featuresLabel: "Key features",
+    stackLabel: "Tech stack",
+    visualLabel: "Visual",
+    visualDescriptions: {
+      "work-order-graph":
+        "Work order flow with asset and failure report nodes.",
+      "component-tree":
+        "CMMS interface component tree in an abstract wireframe.",
+      "module-grid":
+        "HR administration module grid in one system.",
+      "document-flow":
+        "Document and internal approval flow.",
+      "module-tiles":
+        "Connected ERP module tiles.",
+    },
+    nextProjectLabel: "Next project",
+    nextProjectCta: "Open project",
   },
 } satisfies SiteCopy;

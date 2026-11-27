@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ProjectScaffold } from "@/components/project-scaffold";
+import { ProjectDetail } from "@/components/project-detail";
 import { getProject, getSiteCopy } from "@/content";
 import { projectSlugs } from "@/content/types";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -18,13 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject("id", slug);
   if (!project) return {};
 
-  const copy = getSiteCopy("id");
-
   return buildPageMetadata({
     locale: "id",
     path: `/projects/${project.slug}`,
     title: `${project.title} | Ady Shaputra`,
-    description: copy.metadata.description,
+    description: project.tagline,
   });
 }
 
@@ -34,6 +32,11 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
 
   return (
-    <ProjectScaffold locale="id" project={project} copy={getSiteCopy("id")} />
+    <ProjectDetail
+      locale="id"
+      project={project}
+      nextProject={getProject("id", project.nextProject)}
+      copy={getSiteCopy("id")}
+    />
   );
 }
