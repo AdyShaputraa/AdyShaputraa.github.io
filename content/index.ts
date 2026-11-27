@@ -36,3 +36,10 @@ export function getProject(
     ...getProjectsCopy(locale)[slug],
   };
 }
+
+export function getProjectList(locale: Locale): ProjectSummary[] {
+  return projectSlugs
+    .map((slug) => getProject(locale, slug))
+    .filter((project): project is ProjectSummary => project !== null)
+    .sort((a, b) => a.order - b.order);
+}

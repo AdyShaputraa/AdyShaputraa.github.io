@@ -3,7 +3,7 @@
 Portofolio personal **Ady Shaputra**, Fullstack Software Engineer.
 Karakter Creative & Experimental yang tetap Balanced, dengan benang merah **"works on my machine"**.
 
-Status: **Tahap 2 (beranda) berjalan.** Hero, navbar, About, Contact, dan footer sudah aktif. Showcase masih berupa stub.
+Status: **Tahap 3 (data proyek) berjalan.** Hero, navbar, About, Contact, dan footer sudah aktif. Data lima proyek sudah lengkap di ID/EN; Showcase dan halaman detail masih memakai tampilan sementara.
 
 ## Dokumen
 
@@ -47,6 +47,10 @@ Bio ID/EN, kartu whoami, tiga statistik, dan tech stack ada di `components/about
 ## Contact dan footer
 
 Section Contact ada di `components/contact-section.tsx`. Alamat email dirakit dari `lib/contact.ts` di sisi klien: HTML awal memakai `mailto:` ber-encoding dan teks email dipecah, sehingga alamat utuh tidak muncul di view-source. Tombol salin memakai Clipboard API dengan fallback `execCommand`, umpan balik visual, dan `role="status"` + `aria-live="polite"`. Tanpa JavaScript, tombol interaktif disembunyikan dan tautan email cadangan tetap tersedia. Footer log dan hak cipta ada di `components/site-footer.tsx`; tahun mengikuti build dan workflow bulanan.
+
+## Data proyek
+
+`content/id/projects.ts` dan `content/en/projects.ts` memuat lima proyek dengan skema yang sama dari `ProjectCopy`: tahun, role, `featured`, urutan, tagline, overview, ringkasan role, responsibilities, tiga fitur utama, tech stack, kunci visual abstrak, dan proyek berikutnya. `getProject` menambahkan slug dan nomor, sedangkan `getProjectList` mengembalikan urutan untuk Showcase. Tidak ada nama perusahaan internal atau metrik dampak tanpa sumber. Nama klien CMMS diambil dari CV dan masih menunggu konfirmasi akhir di #9.
 
 ## Pengembangan lokal
 

@@ -121,13 +121,39 @@ export interface SiteCopy {
   };
 }
 
-export interface ProjectSummary {
-  slug: ProjectSlug;
-  number: string;
+export const projectVisuals = [
+  "work-order-graph",
+  "component-tree",
+  "module-grid",
+  "document-flow",
+  "module-tiles",
+] as const;
+export type ProjectVisual = (typeof projectVisuals)[number];
+
+export interface ProjectFeature {
+  title: string;
+  body: string;
+}
+
+export interface ProjectCopy {
   title: string;
   year: string;
   role: string;
+  featured: boolean;
+  order: number;
+  tagline: string;
+  overview: string[];
+  roleSummary: string;
+  responsibilities: string[];
+  features: ProjectFeature[];
+  techStack: string[];
+  visual: ProjectVisual;
+  nextProject: ProjectSlug;
 }
 
-export type ProjectCopy = Omit<ProjectSummary, "slug" | "number">;
+export interface ProjectSummary extends ProjectCopy {
+  slug: ProjectSlug;
+  number: string;
+}
+
 export type ProjectsCopy = Record<ProjectSlug, ProjectCopy>;
