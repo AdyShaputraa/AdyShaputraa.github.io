@@ -39,6 +39,17 @@ Tema mengikuti preferensi sistem pada kunjungan pertama. Skrip kecil di `<head>`
 
 Alasan dan alternatif dicatat di [docs/adr/0002-seo-dan-aset-berbagi.md](docs/adr/0002-seo-dan-aset-berbagi.md).
 
+## Aksesibilitas dan performa
+
+- Tautan skip ke `#main`, focus ring di kedua tema, dan target `main` yang fokusabel di beranda, detail proyek, dan 404.
+- Kontrol yang hanya bekerja dengan JavaScript disembunyikan tanpa JavaScript. Konten inti tetap dirender server, dengan catatan `noscript` untuk terminal dan tombol salin email.
+- Animasi gerak memakai `transform`, `opacity`, dan `clip-path` yang disepakati. Reduced motion mematikan intro boot, ketik terminal, parallax, tilt, curtain, dan progress bar.
+- Terminal hero dan visual proyek dimuat terpisah. Visual proyek tidak masuk request awal dan baru dimuat saat mendekati viewport.
+- `public/icon.svg` dibersihkan dari metadata C2PA, dari 8.106 byte menjadi 332 byte.
+- Metrik Lighthouse mobile terhadap situs live: LCP 1,01 dtk, CLS 0,0002, TBT 178 ms, skor 94/100/100/100 untuk performance/aksesibilitas/best practices/SEO.
+
+Detail audit, metrik sebelum/sesudah, dan uji perangkat yang belum tersedia ada di [docs/audit-perf-a11y.md](docs/audit-perf-a11y.md).
+
 ## Transisi
 
 Prototipe transisi ada di `components/page-transition.tsx` dan `components/shared-text.tsx`. Beranda ke detail memakai curtain amber 600 ms dan shared element judul serta nomor lewat `layoutId`. Navigasi setingkat memakai fade. Reduced motion memakai crossfade tanpa curtain. Alasan, alternatif, dan risikonya dicatat di [docs/adr/0001-page-transitions.md](docs/adr/0001-page-transitions.md).
