@@ -37,6 +37,8 @@ npm run build    # static export ke folder out/
 npm run preview  # menyajikan out/ secara lokal
 ```
 
+> Catatan Windows: `npm run preview` bisa menampilkan 404 untuk file RSC `__next.!...` saat prefetch. Itu bug static export Next.js di Windows ([#85374](https://github.com/vercel/next.js/issues/85374)); build deploy berjalan di Linux dan tidak terkena.
+
 ## Deploy
 
 Push ke `main` memicu `.github/workflows/deploy.yml`: install, build, upload `out/`, lalu deploy ke GitHub Pages. Bisa juga dijalankan manual lewat `workflow_dispatch`.
