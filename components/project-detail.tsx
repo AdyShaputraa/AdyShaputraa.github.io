@@ -21,7 +21,7 @@ function DetailSection({
   return (
     <section
       aria-labelledby={id}
-      className="grid gap-5 md:grid-cols-[0.32fr_0.68fr] md:gap-12"
+      className="grid gap-5 md:grid-cols-[10rem_minmax(0,36rem)] md:gap-12"
     >
       <div>
         <p className="font-mono text-sm text-accent">{label}</p>
@@ -32,7 +32,7 @@ function DetailSection({
           {title}
         </h2>
       </div>
-      <div className="max-w-xl">{children}</div>
+      <div>{children}</div>
     </section>
   );
 }
@@ -57,14 +57,16 @@ export function ProjectDetail({
       <PageBackground />
 
       <div className="page-shell relative flex flex-1 flex-col pb-8 pt-24 sm:pb-12 sm:pt-28">
-        <Link
-          href={`${localePath(locale, "/")}#projects`}
-          className="inline-flex min-h-11 w-fit items-center font-mono text-sm text-muted transition-colors hover:text-accent press [--press-scale:0.98]"
-        >
-          {copy.project.backToProjects}
-        </Link>
+        <div className="mx-auto w-full max-w-5xl">
+          <Link
+            href={`${localePath(locale, "/")}#projects`}
+            className="inline-flex min-h-11 w-fit items-center font-mono text-sm text-muted transition-colors hover:text-accent press [--press-scale:0.98]"
+          >
+            {copy.project.backToProjects}
+          </Link>
+        </div>
 
-        <header className="mt-12">
+        <header className="mx-auto mt-12 w-full max-w-5xl">
           <div className="flex flex-wrap items-center gap-3 font-mono text-sm text-accent">
             <SharedText layoutId={`project-number-${project.slug}`}>
               {project.number}
@@ -97,7 +99,7 @@ export function ProjectDetail({
           </p>
         </header>
 
-        <div className="mt-16 space-y-16 sm:mt-20 sm:space-y-24">
+        <div className="mx-auto mt-16 w-full max-w-5xl space-y-16 sm:mt-20 sm:space-y-24">
           <DetailSection
             id="project-overview-title"
             label="// overview"
@@ -204,7 +206,7 @@ export function ProjectDetail({
               {copy.project.visualLabel}
             </h2>
 
-            <div className="mt-6 overflow-hidden rounded-xl border border-border bg-surface p-4 sm:p-6">
+            <div className="mt-6 max-w-4xl overflow-hidden rounded-xl border border-border bg-surface p-4 sm:p-6">
               <ProjectVisual visual={project.visual} />
             </div>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
@@ -251,7 +253,7 @@ export function ProjectDetail({
           ) : null}
         </div>
 
-        <div className="mt-auto pt-16">
+        <div className="mx-auto mt-auto w-full max-w-5xl pt-16">
           <SiteFooter copy={copy.footer} />
         </div>
       </div>
