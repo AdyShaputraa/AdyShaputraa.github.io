@@ -218,7 +218,7 @@ export function Navbar({
         className="fixed left-1/2 top-4 z-40 -translate-x-1/2"
       >
         <div
-          className={`flex items-center gap-1 rounded-full border transition-[background-color,border-color] duration-300 ease-out motion-reduce:transition-none ${
+          className={`flex items-center gap-2 rounded-full border transition-[background-color,border-color] duration-300 ease-out motion-reduce:transition-none ${
             scrolled
               ? "h-12 border-border-control bg-background/90 px-2 backdrop-blur-md"
               : "h-14 border-border-control bg-surface px-3"
@@ -231,7 +231,7 @@ export function Navbar({
             ady
           </Link>
 
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-2 md:flex">
             {items.map((item) => (
               <Link
                 key={item.id}
@@ -348,7 +348,7 @@ export function Navbar({
                 </button>
               </div>
 
-              <nav aria-label={labels.mainLabel} className="mt-2 flex flex-col">
+              <nav aria-label={labels.mainLabel} className="mt-2 flex flex-col gap-2">
                 {items.map((item) => (
                   <Link
                     key={item.id}
@@ -366,7 +366,7 @@ export function Navbar({
                 ))}
               </nav>
 
-              <div className="mt-5 space-y-1">
+              <div className="mt-5 space-y-2">
                 <div className="flex min-h-11 items-center justify-between gap-4">
                   <span className="text-sm text-muted">{labels.theme}</span>
                   <button
