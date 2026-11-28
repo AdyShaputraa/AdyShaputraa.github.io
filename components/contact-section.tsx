@@ -170,7 +170,7 @@ export function ContactSection({ copy }: { copy: ContactCopy }) {
         </noscript>
 
         <div className="mt-8 flex flex-col gap-1 border-t border-border pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-2">
-          <span className="font-mono text-[11px] text-muted">
+          <span className="font-mono text-xs text-muted">
             {copy.linksLabel}
           </span>
           <div className="flex flex-wrap gap-x-8 gap-y-1">

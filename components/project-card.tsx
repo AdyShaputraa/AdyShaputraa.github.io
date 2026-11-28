@@ -146,19 +146,19 @@ function ProjectPreview({
         active ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
       }`}
     >
-      <p className="font-mono text-[10px] text-muted">{copy.featuresLabel}</p>
-      <p className="mt-0.5 text-[11px] leading-snug text-foreground">
+      <p className="font-mono text-xs text-muted">{copy.featuresLabel}</p>
+      <p className="mt-0.5 text-xs leading-snug text-foreground">
         {project.features.map((feature) => feature.title).join(" · ")}
       </p>
 
-      <p className="mt-1.5 font-mono text-[10px] text-muted">
+      <p className="mt-1.5 font-mono text-xs text-muted">
         {copy.stackLabel}
       </p>
       <ul className="mt-0.5 flex flex-wrap gap-1">
         {project.techStack.slice(0, 3).map((item) => (
           <li
             key={item}
-            className="rounded border border-border px-1.5 py-0.5 font-mono text-[9px] leading-4 text-muted"
+            className="rounded border border-border px-1.5 py-0.5 font-mono text-xs leading-4 text-muted"
           >
             {item}
           </li>
@@ -282,7 +282,7 @@ export function FeaturedProjectCard({
       </div>
 
       <div className="mt-8 flex items-center justify-between gap-4 border-t border-border pt-5">
-        <span className="font-mono text-[11px] text-muted">{project.role}</span>
+        <span className="font-mono text-xs text-muted">{project.role}</span>
         <span className="font-mono text-xs text-accent underline decoration-border underline-offset-4">
           {copy.viewProject}
         </span>
@@ -328,7 +328,7 @@ export function GridProjectCard({
         }`}
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted">
+      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted">
         <SharedText
           layoutId={`project-number-${project.slug}`}
           className="text-accent"
@@ -366,7 +366,7 @@ export function GridProjectCard({
       </p>
 
       <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
-        <span className="font-mono text-[11px] text-muted">{project.role}</span>
+        <span className="font-mono text-xs text-muted">{project.role}</span>
         <span className="font-mono text-xs text-accent underline decoration-border underline-offset-4">
           {copy.viewProject}
         </span>

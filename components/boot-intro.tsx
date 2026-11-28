@@ -152,7 +152,7 @@ export function BootIntro({ skipHint }: { skipHint: string }) {
           )}
         </p>
 
-        <p className="mt-16 font-mono text-[11px] text-muted">{skipHint}</p>
+        <p className="mt-16 font-mono text-xs text-muted">{skipHint}</p>
       </div>
     </div>
   );

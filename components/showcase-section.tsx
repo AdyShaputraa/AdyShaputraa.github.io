@@ -46,7 +46,7 @@ export function ShowcaseSection({
           <p className="font-mono text-xs text-muted">{section.featuredLabel}</p>
           <p
             aria-hidden="true"
-            className="hidden font-mono text-[11px] text-muted lg:block"
+            className="hidden font-mono text-xs text-muted lg:block"
           >
             {section.scrollHint}
           </p>

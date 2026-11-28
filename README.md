@@ -45,6 +45,7 @@ Alasan dan alternatif dicatat di [docs/adr/0002-seo-dan-aset-berbagi.md](docs/ad
 - Batas kontrol (kartu proyek, tombol sekunder, panel GitHub, pill navbar) memakai token `--border-control` dengan kontras minimal 3:1 di kedua tema; `--border` tetap dekoratif. Bukti ada di [docs/kontras-warna.md](docs/kontras-warna.md).
 - Jarak target sentuh di navbar dan sheet mobile minimal 8 px, tanpa mengurangi tinggi target 44 px. Sheet dibatasi `85dvh`, tetap bisa digulir, dan menutup lewat Esc atau backdrop.
 - Umpan balik press memakai scale halus yang dipicu `pointerdown`, jadi mouse dan sentuh merespons di bawah 100 ms tanpa layout shift. State memakai `data-pressed` dengan fallback `:active`; detail di [docs/motion.md](docs/motion.md).
+- Label informatif non-terminal minimal 12 px. Ukuran 10 sampai 11 px hanya dipakai untuk chrome terminal, nomor dekoratif, dan teks yang tidak wajib dibaca. Rincian di [docs/typography.md](docs/typography.md).
 - Kontrol yang hanya bekerja dengan JavaScript disembunyikan tanpa JavaScript. Konten inti tetap dirender server, dengan catatan `noscript` untuk terminal dan tombol salin email.
 - Animasi gerak memakai `transform`, `opacity`, dan `clip-path` yang disepakati. Reduced motion mematikan intro boot, ketik terminal, parallax, tilt, curtain, dan progress bar.
 - Terminal hero dan visual proyek dimuat terpisah. Visual proyek tidak masuk request awal dan baru dimuat saat mendekati viewport.

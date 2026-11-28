@@ -6,7 +6,7 @@ function StackGroups({ groups }: { groups: StackGroup[] }) {
     <dl className="mt-4 space-y-4">
       {groups.map((group) => (
         <div key={group.label}>
-          <dt className="font-mono text-[11px] text-muted">{group.label}</dt>
+          <dt className="font-mono text-xs text-muted">{group.label}</dt>
           <dd className="mt-1 font-mono text-sm leading-relaxed text-foreground">
             {group.items.join(" · ")}
           </dd>
@@ -81,42 +81,42 @@ export function AboutSection({
           <h3 className="font-mono text-sm text-accent">{copy.statsTitle}</h3>
           <dl className="mt-4 grid gap-6 sm:grid-cols-3">
             <div className="border-t border-border pt-4">
-              <dt className="font-mono text-[11px] text-muted">
+              <dt className="font-mono text-xs text-muted">
                 {copy.stats.years.label}
               </dt>
               <dd className="mt-1">
                 <span className="block font-mono text-3xl font-semibold text-foreground sm:text-4xl">
                   {years}+
                 </span>
-                <span className="mt-2 block font-mono text-[11px] leading-5 text-muted">
+                <span className="mt-2 block font-mono text-xs leading-5 text-muted">
                   {copy.stats.years.caption}
                 </span>
               </dd>
             </div>
 
             <div className="border-t border-border pt-4">
-              <dt className="font-mono text-[11px] text-muted">
+              <dt className="font-mono text-xs text-muted">
                 {copy.stats.projects.label}
               </dt>
               <dd className="mt-1">
                 <span className="block font-mono text-3xl font-semibold text-foreground sm:text-4xl">
                   {copy.stats.projects.items.length}
                 </span>
-                <span className="mt-2 block font-mono text-[11px] leading-5 text-muted">
+                <span className="mt-2 block font-mono text-xs leading-5 text-muted">
                   {copy.stats.projects.items.join(" · ")}
                 </span>
               </dd>
             </div>
 
             <div className="border-t border-border pt-4">
-              <dt className="font-mono text-[11px] text-muted">
+              <dt className="font-mono text-xs text-muted">
                 {copy.stats.cmms.label}
               </dt>
               <dd className="mt-1">
                 <span className="block font-mono text-3xl font-semibold text-foreground sm:text-4xl">
                   {copy.stats.cmms.items.length}
                 </span>
-                <span className="mt-2 block font-mono text-[11px] leading-5 text-muted">
+                <span className="mt-2 block font-mono text-xs leading-5 text-muted">
                   {copy.stats.cmms.items.join(" · ")}
                 </span>
               </dd>

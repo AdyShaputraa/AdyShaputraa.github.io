@@ -373,7 +373,7 @@ export function HeroTerminal({
       </form>
 
       <div className="terminal-interactive border-t border-border px-4 py-3 md:hidden">
-        <p className="font-mono text-[10px] text-muted">{copy.chipsLabel}</p>
+        <p className="font-mono text-xs text-muted">{copy.chipsLabel}</p>
         <div
           role="group"
           aria-label={copy.chipsLabel}
@@ -384,7 +384,7 @@ export function HeroTerminal({
               key={command}
               type="button"
               onClick={() => runCommand(command)}
-              className="inline-flex min-h-11 items-center rounded-md border border-border-control px-3 font-mono text-[11px] text-foreground transition-colors hover:border-accent hover:text-accent press [--press-scale:0.95]"
+              className="inline-flex min-h-11 items-center rounded-md border border-border-control px-3 font-mono text-xs text-foreground transition-colors hover:border-accent hover:text-accent press [--press-scale:0.95]"
             >
               {command}
             </button>
@@ -394,7 +394,7 @@ export function HeroTerminal({
 
       <noscript>
         <style>{`.terminal-interactive{display:none!important}`}</style>
-        <p className="border-t border-border px-4 py-3 text-[11px] leading-relaxed text-muted">
+        <p className="border-t border-border px-4 py-3 text-xs leading-relaxed text-muted">
           {copy.noscriptHint}
         </p>
       </noscript>

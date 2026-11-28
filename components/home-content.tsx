@@ -80,7 +80,7 @@ export function HomeContent({
               projects={terminalProjects}
             />
             <noscript>
-              <p className="mt-3 text-[11px] leading-relaxed text-muted">
+              <p className="mt-3 text-xs leading-relaxed text-muted">
                 {copy.home.terminal.noscriptHint}
               </p>
             </noscript>
