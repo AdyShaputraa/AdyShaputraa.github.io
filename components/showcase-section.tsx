@@ -5,7 +5,7 @@ import {
   FeaturedProjectCard,
   GridProjectCard,
 } from "@/components/project-card";
-import { RevealText } from "@/components/reveal-text";
+import { SectionHeader } from "@/components/section-header";
 import { ShowcaseScroller } from "@/components/showcase-scroller";
 
 export function ShowcaseSection({
@@ -26,20 +26,12 @@ export function ShowcaseSection({
       aria-labelledby="projects-title"
       className="border-t border-border py-16 sm:py-24"
     >
-      <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
-        <div>
-          <p className="font-mono text-sm text-accent">// projects</p>
-          <RevealText
-            as="h2"
-            id="projects-title"
-            text={section.title}
-            className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl"
-          />
-        </div>
-        <p className="max-w-xl self-end text-pretty leading-relaxed text-muted">
-          {section.body}
-        </p>
-      </div>
+      <SectionHeader
+        id="projects-title"
+        label="// projects"
+        title={section.title}
+        body={section.body}
+      />
 
       <div className="mt-12">
         <div className="flex items-center justify-between gap-6">

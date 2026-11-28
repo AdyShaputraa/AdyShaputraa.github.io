@@ -1,5 +1,5 @@
 import type { AboutCopy, StackGroup } from "@/content/types";
-import { RevealText } from "@/components/reveal-text";
+import { SectionHeader } from "@/components/section-header";
 
 function StackGroups({ groups }: { groups: StackGroup[] }) {
   return (
@@ -29,22 +29,13 @@ export function AboutSection({
       aria-labelledby="about-title"
       className="border-t border-border py-16 sm:py-24"
     >
-      <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
-        <div>
-          <p className="font-mono text-sm text-accent">// about</p>
-          <RevealText
-            as="h2"
-            id="about-title"
-            text={copy.title}
-            className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl"
-          />
-        </div>
-        <RevealText
-          as="p"
-          text={copy.bio}
-          className="max-w-xl self-end text-pretty leading-relaxed text-muted"
-        />
-      </div>
+      <SectionHeader
+        id="about-title"
+        label="// about"
+        title={copy.title}
+        body={copy.bio}
+        revealBody
+      />
 
       <div className="mt-14 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
         <div>

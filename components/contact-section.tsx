@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ContactCopy } from "@/content/types";
-import { RevealText } from "@/components/reveal-text";
+import { SectionHeader } from "@/components/section-header";
 import {
   EMAIL_DOMAIN,
   EMAIL_USER,
@@ -77,20 +77,12 @@ export function ContactSection({ copy }: { copy: ContactCopy }) {
       aria-labelledby="contact-title"
       className="border-t border-border py-16 sm:py-24"
     >
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-        <div>
-          <p className="font-mono text-sm text-accent">// contact</p>
-          <RevealText
-            as="h2"
-            id="contact-title"
-            text={copy.title}
-            className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl"
-          />
-        </div>
-        <p className="max-w-sm text-pretty leading-relaxed text-muted lg:pb-1">
-          {copy.body}
-        </p>
-      </div>
+      <SectionHeader
+        id="contact-title"
+        label="// contact"
+        title={copy.title}
+        body={copy.body}
+      />
 
       <div className="mt-10 rounded-xl border border-border bg-surface p-6 sm:p-8">
         <div className="grid gap-8 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] xl:gap-16">
