@@ -172,33 +172,28 @@ function ProjectMedia({
   project,
   copy,
   active,
-  variant,
+  zoom,
 }: {
   project: ProjectSummary;
   copy: ProjectsSectionCopy;
   active: boolean;
-  variant: "featured" | "grid";
+  zoom: boolean;
 }) {
   return (
-    <div
-      className={`pointer-events-none relative overflow-hidden rounded-md border border-border bg-background ${
-        variant === "featured"
-          ? "aspect-[4/3] sm:aspect-[16/9]"
-          : "aspect-[4/3]"
-      }`}
-    >
-      <div className="absolute inset-0">
+    <div className="pointer-events-none relative aspect-[16/9] overflow-hidden rounded-md border border-border bg-background">
+      <div
+        className="absolute inset-0 transition-transform duration-[var(--motion-base)] ease-[var(--ease-out-soft)]"
+        style={{ transform: zoom ? "scale(1.02)" : "scale(1)" }}
+      >
         <ProjectVisual visual={project.visual} />
       </div>
 
-      <div
+      <span
         aria-hidden="true"
-        className="project-card-curtain absolute inset-0 bg-surface bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px]"
+        className="absolute left-3 top-2.5 rounded bg-background/90 px-1.5 py-0.5 font-mono text-[10px] text-accent"
       >
-        <span className="absolute left-3 top-2.5 font-mono text-[10px] text-accent">
-          // {project.number}
-        </span>
-      </div>
+        // {project.number}
+      </span>
 
       <ProjectPreview project={project} copy={copy} active={active} />
     </div>
@@ -277,7 +272,7 @@ export function FeaturedProjectCard({
           project={project}
           copy={copy}
           active={card.active}
-          variant="featured"
+          zoom={card.lifted && !card.reducedMotion}
         />
       </div>
 
@@ -343,7 +338,7 @@ export function GridProjectCard({
           project={project}
           copy={copy}
           active={card.active}
-          variant="grid"
+          zoom={card.lifted && !card.reducedMotion}
         />
       </div>
 

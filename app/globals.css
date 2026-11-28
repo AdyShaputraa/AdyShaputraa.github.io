@@ -192,19 +192,6 @@ html[data-intro="play"] .boot-intro {
   animation: terminal-fade var(--motion-base) var(--ease-out-soft) 520ms both;
 }
 
-.project-card-curtain {
-  clip-path: inset(0 0 0 0);
-  transition: clip-path var(--motion-slow) var(--ease-out-soft);
-}
-
-.project-card[data-active="true"] .project-card-curtain {
-  clip-path: inset(0 0 0 100%);
-}
-
-.project-card:focus-within .project-card-curtain {
-  clip-path: inset(0 0 0 100%);
-}
-
 .reveal-plain {
   opacity: 0;
 }
@@ -294,22 +281,6 @@ html[data-intro="play"] .boot-intro {
   .terminal-boot-output {
     animation: none;
     opacity: 1;
-  }
-
-  .project-card-curtain {
-    clip-path: none;
-    opacity: 1;
-    transition: opacity var(--motion-base) var(--ease-out-soft);
-  }
-
-  .project-card[data-active="true"] .project-card-curtain {
-    clip-path: none;
-    opacity: 0;
-  }
-
-  .project-card:focus-within .project-card-curtain {
-    clip-path: none;
-    opacity: 0;
   }
 
   .reveal-plain,
