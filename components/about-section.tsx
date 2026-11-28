@@ -68,46 +68,46 @@ export function AboutSection({
           </div>
         </div>
 
-        <div>
+        <div className="flex flex-col">
           <h3 className="font-mono text-sm text-accent">{copy.statsTitle}</h3>
-          <dl className="mt-4 grid gap-6 sm:grid-cols-3">
-            <div className="border-t border-border pt-4">
+          <dl className="mt-4 grid flex-1 gap-6 sm:grid-cols-3">
+            <div className="flex flex-col border-t border-border pt-4">
               <dt className="font-mono text-xs text-muted">
                 {copy.stats.years.label}
               </dt>
-              <dd className="mt-1">
-                <span className="block font-mono text-3xl font-semibold text-foreground sm:text-4xl">
+              <dd className="mt-1 flex flex-1 flex-col">
+                <span className="block font-mono text-3xl font-semibold text-foreground sm:text-4xl lg:text-5xl">
                   {years}+
                 </span>
-                <span className="mt-2 block font-mono text-xs leading-5 text-muted">
+                <span className="mt-2 block font-mono text-xs leading-5 text-muted sm:mt-auto sm:pt-6">
                   {copy.stats.years.caption}
                 </span>
               </dd>
             </div>
 
-            <div className="border-t border-border pt-4">
+            <div className="flex flex-col border-t border-border pt-4">
               <dt className="font-mono text-xs text-muted">
                 {copy.stats.projects.label}
               </dt>
-              <dd className="mt-1">
-                <span className="block font-mono text-3xl font-semibold text-foreground sm:text-4xl">
+              <dd className="mt-1 flex flex-1 flex-col">
+                <span className="block font-mono text-3xl font-semibold text-foreground sm:text-4xl lg:text-5xl">
                   {copy.stats.projects.items.length}
                 </span>
-                <span className="mt-2 block font-mono text-xs leading-5 text-muted">
+                <span className="mt-2 block font-mono text-xs leading-5 text-muted sm:mt-auto sm:pt-6">
                   {copy.stats.projects.items.join(" · ")}
                 </span>
               </dd>
             </div>
 
-            <div className="border-t border-border pt-4">
+            <div className="flex flex-col border-t border-border pt-4">
               <dt className="font-mono text-xs text-muted">
                 {copy.stats.cmms.label}
               </dt>
-              <dd className="mt-1">
-                <span className="block font-mono text-3xl font-semibold text-foreground sm:text-4xl">
+              <dd className="mt-1 flex flex-1 flex-col">
+                <span className="block font-mono text-3xl font-semibold text-foreground sm:text-4xl lg:text-5xl">
                   {copy.stats.cmms.items.length}
                 </span>
-                <span className="mt-2 block font-mono text-xs leading-5 text-muted">
+                <span className="mt-2 block font-mono text-xs leading-5 text-muted sm:mt-auto sm:pt-6">
                   {copy.stats.cmms.items.join(" · ")}
                 </span>
               </dd>
@@ -116,7 +116,7 @@ export function AboutSection({
         </div>
       </div>
 
-      <div className="mt-16 grid gap-12 md:grid-cols-2">
+      <div className="mt-16 grid gap-12 md:grid-cols-2 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <h3 className="font-mono text-sm text-accent">
             {copy.stack.professionalTitle}
@@ -124,7 +124,7 @@ export function AboutSection({
           <StackGroups groups={copy.stack.groups} />
         </div>
 
-        <div className="md:border-l md:border-border md:pl-12">
+        <div className="md:border-l md:border-border md:pl-8">
           <h3 className="font-mono text-sm text-accent">
             {copy.stack.levelingTitle}
           </h3>

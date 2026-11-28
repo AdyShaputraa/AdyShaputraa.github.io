@@ -85,8 +85,8 @@ export function ContactSection({ copy }: { copy: ContactCopy }) {
       />
 
       <div className="mt-10 rounded-xl border border-border bg-surface p-6 sm:p-8">
-        <div className="grid gap-8 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] xl:gap-16">
-          <div>
+        <div className="grid gap-8 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:gap-16">
+          <div className="xl:self-center">
             <p className="font-mono text-xs text-muted">
               <span aria-hidden="true" className="text-accent">
                 $
@@ -94,7 +94,7 @@ export function ContactSection({ copy }: { copy: ContactCopy }) {
               {copy.prompt}
             </p>
 
-            <p className="mt-4 break-words font-mono text-[clamp(1.125rem,4.5vw,1.875rem)] font-medium leading-tight text-foreground">
+            <p className="mt-4 break-words font-mono text-[clamp(1.125rem,4.5vw,1.875rem)] font-medium leading-tight text-foreground xl:text-4xl 2xl:text-[2.75rem]">
               {EMAIL_USER}
               <wbr />
               <span>@</span>
