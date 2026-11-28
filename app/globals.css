@@ -81,9 +81,16 @@
 
 html {
   background-color: var(--background);
+  /* Keep focused elements and anchors clear of the fixed navbar. */
+  scroll-padding-top: 6rem;
   /* The exiting page is removed after the transition; keep the browser from
      re-anchoring the restored scroll position to the document top. */
   overflow-anchor: none;
+}
+
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
 }
 
 body {

@@ -75,7 +75,7 @@ export function ContactSection({ copy }: { copy: ContactCopy }) {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="scroll-mt-24 border-t border-border py-16 sm:py-24"
+      className="border-t border-border py-16 sm:py-24"
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
         <div>

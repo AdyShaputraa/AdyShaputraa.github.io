@@ -24,7 +24,7 @@ export function ShowcaseSection({
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="scroll-mt-24 border-t border-border py-16 sm:py-24"
+      className="border-t border-border py-16 sm:py-24"
     >
       <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
         <div>
