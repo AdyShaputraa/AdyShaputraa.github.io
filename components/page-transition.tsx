@@ -14,6 +14,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { MOTION } from "@/lib/motion";
 
 const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -103,10 +104,16 @@ export function PageTransition({ children }: { children: ReactNode }) {
               (entersWithCurtain && !reducedMotion) || isPopNavigation ? 1 : 0,
           }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={{
+            opacity: 0,
+            transition: {
+              duration: reducedMotion ? MOTION.fast : MOTION.exit,
+              ease: MOTION.ease,
+            },
+          }}
           transition={{
-            duration: reducedMotion ? 0.15 : 0.45,
-            ease: "easeOut",
+            duration: reducedMotion ? MOTION.fast : MOTION.slow,
+            ease: MOTION.ease,
           }}
         >
           {children}
@@ -121,7 +128,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
           className="pointer-events-none fixed inset-0 z-50 origin-bottom bg-accent"
           initial={{ scaleY: 1 }}
           animate={{ scaleY: 0 }}
-          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: MOTION.slower, ease: MOTION.ease }}
           onAnimationComplete={() => {
             setCurtainId((current) => (current === curtainId ? null : current));
           }}

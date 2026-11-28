@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
 :root {
+  /* Motion tokens. Mirror lib/motion.ts. */
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+  --motion-exit: 300ms;
+  --motion-slow: 450ms;
+  --motion-slower: 650ms;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
   --background: #fafaf9;
   --surface: #ffffff;
   --border: #e7e5e4;
@@ -66,6 +74,9 @@
   --color-on-accent: var(--on-accent);
 
   --text-hero: clamp(2.5rem, 7vw, 4.75rem);
+
+  --default-transition-duration: var(--motion-fast);
+  --default-transition-timing-function: var(--ease-out-soft);
 }
 
 html {
@@ -95,7 +106,7 @@ body {
   font-size: 0.875rem;
   font-weight: 500;
   transform: translateY(-200%);
-  transition: transform 150ms ease-out;
+  transition: transform var(--motion-fast) var(--ease-out-soft);
 }
 
 .skip-link:focus-visible {
@@ -149,16 +160,16 @@ html[data-intro="play"] .boot-intro {
   display: inline-block;
   white-space: nowrap;
   vertical-align: bottom;
-  animation: terminal-type 480ms steps(6, end) both;
+  animation: terminal-type var(--motion-slow) steps(6, end) both;
 }
 
 .terminal-boot-output {
-  animation: terminal-fade 260ms ease-out 520ms both;
+  animation: terminal-fade var(--motion-base) var(--ease-out-soft) 520ms both;
 }
 
 .project-card-curtain {
   clip-path: inset(0 0 0 0);
-  transition: clip-path 550ms cubic-bezier(0.76, 0, 0.24, 1);
+  transition: clip-path var(--motion-slow) var(--ease-out-soft);
 }
 
 .project-card[data-active="true"] .project-card-curtain {
@@ -181,8 +192,8 @@ html[data-intro="play"] .boot-intro {
   opacity: 0;
   transform: translate3d(0, 110%, 0);
   transition:
-    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 450ms ease-out;
+    transform var(--motion-slower) var(--ease-out-soft),
+    opacity var(--motion-slow) var(--ease-out-soft);
 }
 
 [data-reveal="active"] .reveal-line-inner,
@@ -225,11 +236,11 @@ html[data-intro="play"] .boot-intro {
 }
 
 .visual-fade {
-  animation: visual-fade 500ms ease-out both;
+  animation: visual-fade var(--motion-slow) var(--ease-out-soft) both;
 }
 
 .visual-rise {
-  animation: visual-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: visual-rise var(--motion-slower) var(--ease-out-soft) both;
   transform-box: fill-box;
 }
 
@@ -263,7 +274,7 @@ html[data-intro="play"] .boot-intro {
   .project-card-curtain {
     clip-path: none;
     opacity: 1;
-    transition: opacity 250ms ease-out;
+    transition: opacity var(--motion-base) var(--ease-out-soft);
   }
 
   .project-card[data-active="true"] .project-card-curtain {

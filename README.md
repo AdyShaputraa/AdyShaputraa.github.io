@@ -54,7 +54,7 @@ Detail audit, metrik sebelum/sesudah, dan uji perangkat yang belum tersedia ada 
 
 ## Transisi
 
-Prototipe transisi ada di `components/page-transition.tsx` dan `components/shared-text.tsx`. Beranda ke detail memakai curtain amber 600 ms dan shared element judul serta nomor lewat `layoutId`. Navigasi setingkat memakai fade. Reduced motion memakai crossfade tanpa curtain. Alasan, alternatif, dan risikonya dicatat di [docs/adr/0001-page-transitions.md](docs/adr/0001-page-transitions.md).
+Prototipe transisi ada di `components/page-transition.tsx` dan `components/shared-text.tsx`. Beranda ke detail memakai curtain amber 650 ms dan shared element judul serta nomor lewat `layoutId`. Navigasi setingkat memakai fade. Durasi dan easing memakai token bersama di `app/globals.css` dan `lib/motion.ts`; exit halaman 300 ms dan exit sheet 150 ms, lebih pendek dari enter. Reduced motion memakai crossfade tanpa curtain. Alasan, alternatif, dan risikonya dicatat di [docs/adr/0001-page-transitions.md](docs/adr/0001-page-transitions.md), rincian token di [docs/motion.md](docs/motion.md).
 
 ## Navigasi
 
@@ -76,7 +76,7 @@ Empat efek scroll ada di Tahap 4, tanpa library smooth scroll dan tanpa scroll h
 
 - Progress bar: `components/scroll-progress.tsx` adalah bar 2 px di atas halaman. Posisi dihitung dari `scrollY` dan `scrollHeight`, diperbarui lewat `requestAnimationFrame`, lalu diterapkan sebagai `scaleX` pada `transform`. `ResizeObserver` menjaga nilai saat tinggi halaman berubah. Bar disembunyikan saat reduced motion.
 - Reveal teks per baris: `components/reveal-text.tsx` mengukur kata di lapisan tersembunyi, mengelompokkannya per baris, lalu menganimasikan setiap baris dengan `transform` dan `opacity` saat masuk viewport. Tinggi teks awal dan hasil pemisahan baris sama, jadi tidak ada CLS. Tanpa JavaScript, teks tetap tampil lewat fallback `noscript`. Saat reduced motion, semua baris langsung terlihat tanpa transisi.
-- Parallax ringan: `components/hero-parallax.tsx` menggeser cuplikan kode dekoratif di hero maksimal 32 px mengikuti scroll, memakai `requestAnimationFrame` dan `transform`. Saat reduced motion, transform dihapus.
+- Parallax ringan: `components/hero-parallax.tsx` menggeser cuplikan kode dekoratif di hero maksimal 32 px mengikuti scroll, memakai `requestAnimationFrame` dan `transform`. Saat reduced motion, transform dihapus. Parallax berhenti saat tab tidak aktif dan dimatikan pada perangkat low-end (4 core atau kurang, RAM 4 GB atau kurang, atau save data aktif).
 - Horizontal scroll: kartu featured Showcase memakai flex dan scroll-snap di desktop, lalu menjadi grid vertikal di mobile. `overscroll-x-contain` mencegah scroll horizontal merambat ke halaman.
 
 Reveal dipakai untuk judul Tentang, Proyek, Kontak, dan bio About. Progress bar mencakup semua section. Parallax hanya menyentuh elemen dekoratif hero. Tidak ada efek scroll tambahan.

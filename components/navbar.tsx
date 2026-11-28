@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale, NavCopy } from "@/content/types";
 import { localePath } from "@/lib/i18n";
+import { MOTION } from "@/lib/motion";
 import { useLocaleSwitch } from "@/lib/use-locale-switch";
 import { useTheme } from "@/lib/use-theme";
 
@@ -218,7 +219,7 @@ export function Navbar({
         className="fixed left-1/2 top-4 z-40 -translate-x-1/2"
       >
         <div
-          className={`flex items-center gap-2 rounded-full border transition-[background-color,border-color] duration-300 ease-out motion-reduce:transition-none ${
+          className={`flex items-center gap-2 rounded-full border transition-[background-color,border-color] duration-[var(--motion-base)] ease-[var(--ease-out-soft)] motion-reduce:transition-none ${
             scrolled
               ? "h-12 border-border-control bg-background/90 px-2 backdrop-blur-md"
               : "h-14 border-border-control bg-surface px-3"
@@ -307,8 +308,17 @@ export function Navbar({
             className="fixed inset-0 z-[60] md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reducedMotion ? 0 : 0.2 }}
+            exit={{
+              opacity: 0,
+              transition: {
+                duration: reducedMotion ? 0 : MOTION.fast,
+                ease: MOTION.ease,
+              },
+            }}
+            transition={{
+              duration: reducedMotion ? 0 : MOTION.base,
+              ease: MOTION.ease,
+            }}
           >
             <div
               aria-hidden="true"
@@ -324,10 +334,16 @@ export function Navbar({
               aria-labelledby="nav-sheet-title"
               initial={{ y: reducedMotion ? 0 : 32 }}
               animate={{ y: 0 }}
-              exit={{ y: reducedMotion ? 0 : 32 }}
+              exit={{
+                y: reducedMotion ? 0 : 32,
+                transition: {
+                  duration: reducedMotion ? 0 : MOTION.fast,
+                  ease: MOTION.ease,
+                },
+              }}
               transition={{
-                duration: reducedMotion ? 0 : 0.25,
-                ease: "easeOut",
+                duration: reducedMotion ? 0 : MOTION.base,
+                ease: MOTION.ease,
               }}
               className="absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-2xl border-t border-border bg-background px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-5"
             >

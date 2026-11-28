@@ -142,7 +142,7 @@ function ProjectPreview({
 }) {
   return (
     <div
-      className={`absolute bottom-2 left-2 w-3/4 max-w-[16rem] overflow-hidden rounded border border-border bg-background p-2.5 transition-[opacity,translate] delay-75 duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 motion-reduce:translate-y-0 motion-reduce:delay-0 sm:p-3 ${
+      className={`absolute bottom-2 left-2 w-3/4 max-w-[16rem] overflow-hidden rounded border border-border bg-background p-2.5 transition-[opacity,translate] delay-75 duration-[var(--motion-base)] group-focus-within:translate-y-0 group-focus-within:opacity-100 motion-reduce:translate-y-0 motion-reduce:delay-0 sm:p-3 ${
         active ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
       }`}
     >
@@ -231,13 +231,13 @@ export function FeaturedProjectCard({
       onPointerMove={card.onPointerMove}
       onFocus={card.onFocus}
       onBlur={card.onBlur}
-      className={`project-card group relative flex flex-col justify-between rounded-xl border border-border-control bg-surface p-6 transition-[translate] duration-200 ease-out motion-reduce:translate-y-0 motion-reduce:transition-none motion-safe:focus-within:-translate-y-1 sm:p-8 lg:w-[80%] lg:shrink-0 lg:snap-start ${
+      className={`project-card group relative flex flex-col justify-between rounded-xl border border-border-control bg-surface p-6 transition-[translate] duration-[var(--motion-base)] ease-[var(--ease-out-soft)] motion-reduce:translate-y-0 motion-reduce:transition-none motion-safe:focus-within:-translate-y-1 sm:p-8 lg:w-[80%] lg:shrink-0 lg:snap-start ${
         card.lifted ? "-translate-y-1" : "translate-y-0"
       }`}
     >
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 rounded-[inherit] border border-accent transition-opacity duration-200 group-focus-within:opacity-100 ${
+        className={`pointer-events-none absolute inset-0 rounded-[inherit] border border-accent transition-opacity duration-[var(--motion-base)] group-focus-within:opacity-100 ${
           card.active ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -317,13 +317,13 @@ export function GridProjectCard({
       onPointerMove={card.onPointerMove}
       onFocus={card.onFocus}
       onBlur={card.onBlur}
-      className={`project-card group relative flex flex-col rounded-lg border border-border-control bg-surface p-5 transition-[translate] duration-200 ease-out motion-reduce:translate-y-0 motion-reduce:transition-none motion-safe:focus-within:-translate-y-1 ${
+      className={`project-card group relative flex flex-col rounded-lg border border-border-control bg-surface p-5 transition-[translate] duration-[var(--motion-base)] ease-[var(--ease-out-soft)] motion-reduce:translate-y-0 motion-reduce:transition-none motion-safe:focus-within:-translate-y-1 ${
         card.lifted ? "-translate-y-1" : "translate-y-0"
       }`}
     >
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 rounded-[inherit] border border-accent transition-opacity duration-200 group-focus-within:opacity-100 ${
+        className={`pointer-events-none absolute inset-0 rounded-[inherit] border border-accent transition-opacity duration-[var(--motion-base)] group-focus-within:opacity-100 ${
           card.active ? "opacity-100" : "opacity-0"
         }`}
       />

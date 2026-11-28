@@ -130,7 +130,7 @@ export function CustomCursor() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-[100] overflow-hidden transition-opacity duration-150 motion-reduce:transition-none ${
+      className={`pointer-events-none fixed inset-0 z-[100] overflow-hidden transition-opacity duration-[var(--motion-fast)] motion-reduce:transition-none ${
         hidden ? "opacity-0" : "opacity-100"
       }`}
     >
@@ -139,7 +139,7 @@ export function CustomCursor() {
         className="pointer-events-none absolute left-0 top-0 will-change-transform"
       >
         <span
-          className={`absolute -left-[3px] -top-[3px] size-1.5 rounded-full bg-accent transition-[scale,opacity] duration-150 motion-reduce:transition-none ${
+          className={`absolute -left-[3px] -top-[3px] size-1.5 rounded-full bg-accent transition-[scale,opacity] duration-[var(--motion-fast)] motion-reduce:transition-none ${
             mode === "link" ? "scale-125" : "scale-100"
           } ${mode === "view" || mode === "text" ? "opacity-0" : "opacity-100"}`}
         />
@@ -150,7 +150,7 @@ export function CustomCursor() {
         className="pointer-events-none absolute left-0 top-0 will-change-transform"
       >
         <span
-          className={`absolute -left-4 -top-4 size-8 rounded-full border transition-[scale,border-color,opacity] duration-150 motion-reduce:transition-none ${
+          className={`absolute -left-4 -top-4 size-8 rounded-full border transition-[scale,border-color,opacity] duration-[var(--motion-fast)] motion-reduce:transition-none ${
             mode === "link"
               ? "scale-125 border-accent"
               : "scale-100 border-foreground/40"
@@ -159,7 +159,7 @@ export function CustomCursor() {
           }`}
         />
         <span
-          className={`absolute -left-7 -top-7 flex size-14 items-center justify-center rounded-full border border-accent bg-background font-mono text-[9px] text-foreground transition-[scale,opacity] duration-150 motion-reduce:transition-none ${
+          className={`absolute -left-7 -top-7 flex size-14 items-center justify-center rounded-full border border-accent bg-background font-mono text-[9px] text-foreground transition-[scale,opacity] duration-[var(--motion-fast)] motion-reduce:transition-none ${
             mode === "view" ? "scale-100 opacity-100" : "scale-75 opacity-0"
           }`}
         >

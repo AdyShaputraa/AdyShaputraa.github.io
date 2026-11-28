@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { MOTION_MS } from "@/lib/motion";
 
 const SESSION_KEY = "boot-intro";
 const PROMPT = "ady@portfolio:~$";
@@ -12,7 +13,7 @@ const COMMAND_STEP = 55;
 const NAME_GAP = 220;
 const NAME_STEP = 45;
 const HOLD = 480;
-const FADE = 300;
+const FADE = MOTION_MS.base;
 
 function removeIntroAttribute() {
   document.documentElement.removeAttribute("data-intro");
@@ -125,7 +126,7 @@ export function BootIntro({ skipHint }: { skipHint: string }) {
     <div
       aria-hidden="true"
       onClick={() => dismiss(true)}
-      className={`boot-intro fixed inset-0 z-[80] items-center justify-center bg-background px-6 transition-opacity duration-300 ${
+      className={`boot-intro fixed inset-0 z-[80] items-center justify-center bg-background px-6 transition-opacity duration-[var(--motion-base)] ${
         leaving ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >

@@ -3,6 +3,23 @@
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, type ReactNode } from "react";
 
+type NavigatorWithHints = Navigator & {
+  deviceMemory?: number;
+  connection?: { saveData?: boolean };
+};
+
+function isLowPowerDevice(): boolean {
+  const nav = navigator as NavigatorWithHints;
+
+  return (
+    (typeof nav.hardwareConcurrency === "number" &&
+      nav.hardwareConcurrency > 0 &&
+      nav.hardwareConcurrency <= 4) ||
+    (typeof nav.deviceMemory === "number" && nav.deviceMemory <= 4) ||
+    nav.connection?.saveData === true
+  );
+}
+
 export function HeroParallax({
   children,
   className = "",
@@ -17,7 +34,7 @@ export function HeroParallax({
     const node = ref.current;
     if (!node) return;
 
-    if (reducedMotion) {
+    if (reducedMotion || isLowPowerDevice()) {
       node.style.transform = "none";
       return;
     }
@@ -32,16 +49,31 @@ export function HeroParallax({
     };
 
     const request = () => {
+      if (document.hidden) return;
       if (frame === 0) frame = window.requestAnimationFrame(update);
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (frame !== 0) {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+        }
+        return;
+      }
+
+      request();
     };
 
     update();
     window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("resize", request);
+    document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);
+      document.removeEventListener("visibilitychange", onVisibility);
       if (frame !== 0) window.cancelAnimationFrame(frame);
     };
   }, [reducedMotion]);

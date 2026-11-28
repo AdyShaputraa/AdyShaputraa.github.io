@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
+import { MOTION } from "@/lib/motion";
 
 export function SharedText({
   layoutId,
@@ -18,7 +19,7 @@ export function SharedText({
       data-shared={layoutId}
       className={className}
       transition={{
-        layout: { duration: 0.4, delay: 0.05, ease: [0.22, 1, 0.36, 1] },
+        layout: { duration: MOTION.slow, delay: 0.05, ease: MOTION.ease },
       }}
     >
       {children}
