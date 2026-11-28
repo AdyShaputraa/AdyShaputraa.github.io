@@ -144,6 +144,8 @@ export const site = {
         stackLabel: "Stack",
         viewProject: "View case",
         scrollHint: "Scroll to explore",
+        scrollPrev: "Scroll left",
+        scrollNext: "Scroll right",
       },
       github,
       contact: {

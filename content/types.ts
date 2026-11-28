@@ -72,6 +72,8 @@ export interface ProjectsSectionCopy extends SectionCopy {
   stackLabel: string;
   viewProject: string;
   scrollHint: string;
+  scrollPrev: string;
+  scrollNext: string;
 }
 
 export interface ContactCopy {

@@ -34,17 +34,12 @@ export function ShowcaseSection({
       />
 
       <div className="mt-12">
-        <div className="flex items-center justify-between gap-6">
-          <p className="font-mono text-xs text-muted">{section.featuredLabel}</p>
-          <p
-            aria-hidden="true"
-            className="hidden font-mono text-xs text-muted lg:block"
-          >
-            {section.scrollHint}
-          </p>
-        </div>
-
-        <ShowcaseScroller label={section.featuredLabel}>
+        <ShowcaseScroller
+          label={section.featuredLabel}
+          hint={section.scrollHint}
+          previousLabel={section.scrollPrev}
+          nextLabel={section.scrollNext}
+        >
           {featured.map((project) => (
             <FeaturedProjectCard
               key={project.slug}

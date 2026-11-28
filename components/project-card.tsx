@@ -231,7 +231,7 @@ export function FeaturedProjectCard({
       onPointerMove={card.onPointerMove}
       onFocus={card.onFocus}
       onBlur={card.onBlur}
-      className={`project-card group relative flex flex-col justify-between rounded-xl border border-border-control bg-surface p-6 transition-[translate] duration-[var(--motion-base)] ease-[var(--ease-out-soft)] motion-reduce:translate-y-0 motion-reduce:transition-none motion-safe:focus-within:-translate-y-1 press [--press-scale:0.995] sm:p-8 lg:w-[80%] lg:max-w-5xl lg:shrink-0 lg:snap-start ${
+      className={`project-card group relative flex flex-col justify-between rounded-xl border border-border-control bg-surface p-6 transition-[translate] duration-[var(--motion-base)] ease-[var(--ease-out-soft)] motion-reduce:translate-y-0 motion-reduce:transition-none motion-safe:focus-within:-translate-y-1 press [--press-scale:0.995] sm:p-8 lg:w-[80%] lg:max-w-5xl lg:shrink-0 lg:snap-start xl:w-auto xl:max-w-none ${
         card.lifted ? "-translate-y-1" : "translate-y-0"
       }`}
     >
