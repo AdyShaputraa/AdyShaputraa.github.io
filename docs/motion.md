@@ -20,3 +20,10 @@ Token bersama ada di `app/globals.css` dan `lib/motion.ts`. Nilai CSS memakai mi
 - Ketik terminal tetap memakai `steps()`, dan caret intro tetap berupa loop 1 detik. Keduanya bukan transisi.
 - Parallax berhenti saat tab tidak aktif. Parallax juga dimatikan bila `hardwareConcurrency` 4 atau kurang, `deviceMemory` 4 GB atau kurang, atau `saveData` aktif.
 - Reduced motion mematikan intro, ketik terminal, parallax, tilt, curtain, progress bar, reveal, dan animasi visual. Transisi opacity halaman dipendekkan ke 150ms.
+
+## Press feedback
+
+- `components/press-feedback.tsx` menandai elemen `.press` dengan `data-pressed` pada `pointerdown`, lalu menghapusnya pada `pointerup`, `pointercancel`, `pointerout`, `touchend`, `touchcancel`, scroll, blur, dan `visibilitychange`.
+- CSS `.press` memakai `:active` dan `[data-pressed="true"]` dengan `scale: var(--press-scale)`.
+- Skala: 0.9 untuk tombol ikon, 0.95 untuk nav dan chip, 0.97 untuk CTA dan tombol, 0.98 untuk tautan, 0.995 untuk kartu dan baris repo.
+- Scale tidak memakai transisi, jadi umpan balik muncul segera. Hanya `scale` yang berubah, sehingga tidak ada layout shift dan kontras warna tetap.

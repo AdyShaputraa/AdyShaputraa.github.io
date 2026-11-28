@@ -2,11 +2,11 @@ import Link from "next/link";
 import { PageBackground } from "@/components/page-background";
 
 function primaryLinkClass() {
-  return "inline-flex min-h-11 items-center rounded-lg bg-accent px-4 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover";
+  return "inline-flex min-h-11 items-center rounded-lg bg-accent px-4 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover press";
 }
 
 function secondaryLinkClass() {
-  return "inline-flex min-h-11 items-center rounded-lg border border-border-control px-4 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent";
+  return "inline-flex min-h-11 items-center rounded-lg border border-border-control px-4 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent press";
 }
 
 export function NotFoundContent() {

@@ -142,7 +142,7 @@ export function GitHubShowcase({
                   href={repo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group -mx-3 flex min-h-[8rem] flex-col justify-center gap-1.5 rounded-md px-3 py-4 transition-colors hover:bg-background/60 sm:grid sm:min-h-[5.5rem] sm:grid-cols-[minmax(0,1fr)_auto] sm:grid-rows-[auto_auto] sm:items-start sm:justify-normal sm:gap-x-6 sm:gap-y-1"
+                  className="group -mx-3 flex min-h-[8rem] flex-col justify-center gap-1.5 rounded-md px-3 py-4 transition-colors hover:bg-background/60 press [--press-scale:0.995] sm:grid sm:min-h-[5.5rem] sm:grid-cols-[minmax(0,1fr)_auto] sm:grid-rows-[auto_auto] sm:items-start sm:justify-normal sm:gap-x-6 sm:gap-y-1"
                 >
                   <span className="font-mono text-sm font-medium text-foreground transition-colors group-hover:text-accent">
                     {repo.name}
@@ -163,7 +163,7 @@ export function GitHubShowcase({
         href={GITHUB_PROFILE_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-4 inline-flex min-h-11 items-center font-mono text-sm text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent"
+        className="mt-4 inline-flex min-h-11 items-center font-mono text-sm text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent press [--press-scale:0.98]"
       >
         {copy.viewAll}
         <span className="sr-only"> ({copy.externalHint})</span>

@@ -111,7 +111,7 @@ export function ContactSection({ copy }: { copy: ContactCopy }) {
           <div className="contact-interactive flex flex-wrap items-center gap-3">
             <a
               href={mailto ?? getEncodedMailtoHref()}
-              className="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover"
+              className="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover press"
             >
               {copy.emailAction}
             </a>
@@ -119,7 +119,7 @@ export function ContactSection({ copy }: { copy: ContactCopy }) {
             <button
               type="button"
               onClick={copyEmail}
-              className={`inline-flex min-h-11 items-center rounded-lg border px-5 text-sm font-medium transition-colors ${
+              className={`inline-flex min-h-11 items-center rounded-lg border px-5 text-sm font-medium transition-colors press ${
                 status === "copied"
                   ? "border-accent text-accent"
                   : "border-border-control text-foreground hover:border-accent hover:text-accent"
@@ -132,7 +132,7 @@ export function ContactSection({ copy }: { copy: ContactCopy }) {
           <a
             href="/cv.pdf"
             download
-            className="inline-flex min-h-11 items-center rounded-lg border border-border-control px-5 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex min-h-11 items-center rounded-lg border border-border-control px-5 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent press"
           >
             {copy.cvAction}
           </a>
@@ -163,7 +163,7 @@ export function ContactSection({ copy }: { copy: ContactCopy }) {
           </p>
           <a
             href={getEncodedMailtoHref()}
-            className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent"
+            className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent press"
           >
             {copy.noscriptAction}
           </a>
@@ -178,7 +178,7 @@ export function ContactSection({ copy }: { copy: ContactCopy }) {
               href="https://github.com/AdyShaputraa"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center font-mono text-sm text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent"
+              className="inline-flex min-h-11 items-center font-mono text-sm text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent press [--press-scale:0.98]"
             >
               GitHub
               <span className="sr-only"> ({copy.externalHint})</span>
@@ -187,7 +187,7 @@ export function ContactSection({ copy }: { copy: ContactCopy }) {
               href="https://www.linkedin.com/in/adyshptr"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center font-mono text-sm text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent"
+              className="inline-flex min-h-11 items-center font-mono text-sm text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent press [--press-scale:0.98]"
             >
               LinkedIn
               <span className="sr-only"> ({copy.externalHint})</span>

@@ -113,6 +113,17 @@ body {
   transform: translateY(0);
 }
 
+@layer components {
+  .press {
+    --press-scale: 0.97;
+  }
+
+  .press:active,
+  .press[data-pressed="true"] {
+    scale: var(--press-scale);
+  }
+}
+
 /* The boot intro is server-rendered but only displayed when the head script
    confirms this session has not seen it and motion is allowed. */
 .boot-intro {

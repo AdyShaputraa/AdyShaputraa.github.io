@@ -59,7 +59,7 @@ export function ProjectDetail({
       <div className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col px-6 pb-8 pt-24 sm:px-10 sm:pb-12 sm:pt-28">
         <Link
           href={`${localePath(locale, "/")}#projects`}
-          className="inline-flex min-h-11 w-fit items-center font-mono text-sm text-muted transition-colors hover:text-accent"
+          className="inline-flex min-h-11 w-fit items-center font-mono text-sm text-muted transition-colors hover:text-accent press [--press-scale:0.98]"
         >
           {copy.project.backToProjects}
         </Link>
@@ -215,7 +215,7 @@ export function ProjectDetail({
           {nextProject ? (
             <Link
               href={localePath(locale, `/projects/${nextProject.slug}`)}
-              className="group block rounded-xl border border-border-control bg-surface p-6 transition-colors hover:border-accent focus-visible:border-accent sm:p-8"
+              className="group block rounded-xl border border-border-control bg-surface p-6 transition-colors hover:border-accent focus-visible:border-accent press [--press-scale:0.995] sm:p-8"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="font-mono text-xs text-muted">

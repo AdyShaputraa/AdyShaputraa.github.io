@@ -58,7 +58,7 @@ export function HomeContent({
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href={`${homePath}#projects`}
-                className="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover"
+                className="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover press"
               >
                 {copy.home.hero.ctaProjects}
               </Link>
@@ -66,7 +66,7 @@ export function HomeContent({
               <a
                 href="/cv.pdf"
                 download
-                className="inline-flex min-h-11 items-center rounded-lg border border-border-control px-5 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex min-h-11 items-center rounded-lg border border-border-control px-5 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent press"
               >
                 {copy.home.hero.ctaCv}
               </a>

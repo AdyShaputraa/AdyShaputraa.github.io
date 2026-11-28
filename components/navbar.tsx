@@ -227,7 +227,7 @@ export function Navbar({
         >
           <Link
             href={homePath}
-            className="flex min-h-11 items-center rounded-full px-3 font-mono text-sm font-medium text-foreground transition-colors hover:text-accent"
+            className="flex min-h-11 items-center rounded-full px-3 font-mono text-sm font-medium text-foreground transition-colors hover:text-accent press [--press-scale:0.95]"
           >
             ady
           </Link>
@@ -238,7 +238,7 @@ export function Navbar({
                 key={item.id}
                 href={`${homePath}#${item.id}`}
                 aria-current={active === item.id ? "location" : undefined}
-                className={`flex min-h-11 items-center rounded-full px-3 text-sm transition-colors ${
+                className={`flex min-h-11 items-center rounded-full px-3 text-sm transition-colors press [--press-scale:0.95] ${
                   active === item.id
                     ? "text-accent"
                     : "text-muted hover:text-foreground"
@@ -258,7 +258,7 @@ export function Navbar({
               onClick={toggleTheme}
               aria-label={themeAction}
               title={themeAction}
-              className="nav-js-only flex size-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-muted/10 hover:text-foreground"
+              className="nav-js-only flex size-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-muted/10 hover:text-foreground press [--press-scale:0.9]"
             >
               {theme === "dark" ? <SunIcon /> : <MoonIcon />}
             </button>
@@ -268,7 +268,7 @@ export function Navbar({
               onClick={switchLocale}
               aria-label={`${labels.switchLanguage}: ${targetLocale.toUpperCase()}`}
               title={labels.switchLanguage}
-              className="nav-js-only flex min-h-11 items-center rounded-full px-3 font-mono text-xs text-muted transition-colors hover:bg-muted/10 hover:text-foreground"
+              className="nav-js-only flex min-h-11 items-center rounded-full px-3 font-mono text-xs text-muted transition-colors hover:bg-muted/10 hover:text-foreground press [--press-scale:0.95]"
             >
               {targetLocale.toUpperCase()}
             </button>
@@ -278,7 +278,7 @@ export function Navbar({
               download
               title={labels.cvTitle}
               aria-label={labels.cvTitle}
-              className="flex min-h-11 items-center rounded-full px-3 font-mono text-xs text-muted transition-colors hover:bg-muted/10 hover:text-foreground"
+              className="flex min-h-11 items-center rounded-full px-3 font-mono text-xs text-muted transition-colors hover:bg-muted/10 hover:text-foreground press [--press-scale:0.95]"
             >
               {labels.cv}
             </a>
@@ -291,7 +291,7 @@ export function Navbar({
             aria-expanded={open}
             aria-controls="nav-sheet"
             aria-label={labels.openMenu}
-            className="nav-js-only flex size-11 items-center justify-center rounded-full text-foreground md:hidden"
+            className="nav-js-only flex size-11 items-center justify-center rounded-full text-foreground press [--press-scale:0.9] md:hidden"
           >
             <MenuIcon />
           </button>
@@ -358,7 +358,7 @@ export function Navbar({
                   type="button"
                   onClick={closeSheet}
                   aria-label={labels.closeMenu}
-                  className="flex size-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-muted/10 hover:text-foreground"
+                  className="flex size-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-muted/10 hover:text-foreground press [--press-scale:0.9]"
                 >
                   <CloseIcon />
                 </button>
@@ -371,7 +371,7 @@ export function Navbar({
                     href={`${homePath}#${item.id}`}
                     onClick={closeSheet}
                     aria-current={active === item.id ? "location" : undefined}
-                    className={`flex min-h-11 items-center border-b border-border py-3 text-lg transition-colors ${
+                    className={`flex min-h-11 items-center border-b border-border py-3 text-lg transition-colors press [--press-scale:0.98] ${
                       active === item.id
                         ? "text-accent"
                         : "text-foreground hover:text-accent"
@@ -389,7 +389,7 @@ export function Navbar({
                     type="button"
                     onClick={toggleTheme}
                     aria-label={themeAction}
-                    className="flex size-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted/10"
+                    className="flex size-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted/10 press [--press-scale:0.9]"
                   >
                     {theme === "dark" ? <SunIcon /> : <MoonIcon />}
                   </button>
@@ -403,7 +403,7 @@ export function Navbar({
                     type="button"
                     onClick={switchLocale}
                     aria-label={`${labels.switchLanguage}: ${targetLocale.toUpperCase()}`}
-                    className="flex min-h-11 items-center rounded-full px-4 font-mono text-sm text-foreground transition-colors hover:bg-muted/10"
+                    className="flex min-h-11 items-center rounded-full px-4 font-mono text-sm text-foreground transition-colors hover:bg-muted/10 press [--press-scale:0.95]"
                   >
                     {targetLocale.toUpperCase()}
                   </button>
@@ -415,7 +415,7 @@ export function Navbar({
                     download
                     title={labels.cvTitle}
                     aria-label={labels.cvTitle}
-                    className="flex min-h-11 items-center font-mono text-sm text-foreground transition-colors hover:text-accent"
+                    className="flex min-h-11 items-center font-mono text-sm text-foreground transition-colors hover:text-accent press [--press-scale:0.95]"
                   >
                     {labels.cv}
                   </a>
