@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale, NavCopy } from "@/content/types";
 import { localePath } from "@/lib/i18n";
+import { SITE_NAME } from "@/lib/metadata";
 import { MOTION } from "@/lib/motion";
 import { useLocaleSwitch } from "@/lib/use-locale-switch";
 import { useTheme } from "@/lib/use-theme";
@@ -227,9 +228,9 @@ export function Navbar({
         >
           <Link
             href={homePath}
-            className="flex min-h-11 items-center rounded-full px-3 font-mono text-sm font-medium text-foreground transition-colors hover:text-accent press [--press-scale:0.95]"
+            className="flex min-h-11 items-center whitespace-nowrap rounded-full px-3 font-mono text-sm font-medium text-foreground transition-colors hover:text-accent press [--press-scale:0.95]"
           >
-            ady
+            {SITE_NAME}
           </Link>
 
           <div className="hidden items-center gap-2 md:flex">
