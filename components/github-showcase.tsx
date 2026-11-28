@@ -122,7 +122,7 @@ export function GitHubShowcase({
       >
         {copy.title}
       </h3>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+      <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
         {copy.body}
       </p>
 
@@ -147,7 +147,7 @@ export function GitHubShowcase({
                   <span className="font-mono text-sm font-medium text-foreground transition-colors group-hover:text-accent">
                     {repo.name}
                   </span>
-                  <span className="text-sm leading-relaxed text-muted">
+                  <span className="max-w-lg text-sm leading-relaxed text-muted">
                     {copy.descriptions[repo.name]}
                   </span>
                   <RepoMeta repo={repo} copy={copy} locale={locale} />

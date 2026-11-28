@@ -18,7 +18,7 @@ export function NotFoundContent() {
     >
       <PageBackground />
 
-      <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-6 pb-16 pt-28 sm:px-10 sm:pb-24 sm:pt-32">
+      <div className="page-shell relative flex flex-1 flex-col justify-center pb-16 pt-28 sm:pb-24 sm:pt-32">
         <h1 className="sr-only">404, halaman tidak ditemukan</h1>
 
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">

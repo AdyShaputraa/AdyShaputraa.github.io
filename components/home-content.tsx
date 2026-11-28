@@ -36,7 +36,7 @@ export function HomeContent({
     >
       <PageBackground />
 
-      <HeroParallax className="pointer-events-none absolute right-6 top-44 -z-10 hidden -rotate-3 lg:block">
+      <HeroParallax className="pointer-events-none absolute right-[clamp(1.5rem,4vw,4rem)] top-44 -z-10 hidden -rotate-3 lg:block">
         <div
           aria-hidden="true"
           className="rounded border border-border bg-surface/60 px-4 py-3 font-mono text-[11px] leading-5 text-muted"
@@ -45,7 +45,7 @@ export function HomeContent({
         </div>
       </HeroParallax>
 
-      <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 pb-8 pt-24 sm:px-10 sm:pb-12 sm:pt-28">
+      <div className="page-shell relative flex flex-1 flex-col pb-8 pt-24 sm:pb-12 sm:pt-28">
         <div className="grid flex-1 items-center gap-14 py-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:py-16">
           <section>
             <h1 className="max-w-3xl text-balance text-hero font-semibold leading-[0.95] tracking-tight">

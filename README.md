@@ -59,6 +59,10 @@ Detail audit, metrik sebelum/sesudah, dan uji perangkat yang belum tersedia ada 
 
 Prototipe transisi ada di `components/page-transition.tsx` dan `components/shared-text.tsx`. Beranda ke detail memakai curtain amber 650 ms dan shared element judul serta nomor lewat `layoutId`. Navigasi setingkat memakai fade. Durasi dan easing memakai token bersama di `app/globals.css` dan `lib/motion.ts`; exit halaman 300 ms dan exit sheet 150 ms, lebih pendek dari enter. Reduced motion memakai crossfade tanpa curtain. Alasan, alternatif, dan risikonya dicatat di [docs/adr/0001-page-transitions.md](docs/adr/0001-page-transitions.md), rincian token di [docs/motion.md](docs/motion.md).
 
+## Layout
+
+Konten utama memakai `.page-shell` dengan padding `clamp(1.5rem, 4vw, 4rem)`, jadi beranda, detail proyek, dan 404 memakai lebar penuh tanpa `max-w-6xl`, `max-w-4xl`, atau `max-w-5xl` pada pembungkus halaman. Teks panjang tetap dibatasi `max-w-xl` atau `max-w-md` supaya 65 sampai 75 karakter per baris. Kartu featured dibatasi `max-w-5xl`, dan kartu kontak memakai dua kolom pada `xl`. Alasan, pengukuran, dan alternatif ada di [docs/layout.md](docs/layout.md).
+
 ## Navigasi
 
 Navbar floating pill ada di `components/navbar.tsx`: mengecil setelah scroll 40 px, menandai section aktif lewat IntersectionObserver, dan menyediakan sheet mobile dengan focus trap, Esc, klik backdrop, serta penutupan saat rute berubah. Toggle tema memakai `useTheme`, toggle bahasa memakai `useLocaleSwitch`. Tombol CV mengunduh `public/cv.pdf`. Showcase dan halaman detail proyek sudah aktif.

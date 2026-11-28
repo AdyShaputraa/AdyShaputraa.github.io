@@ -125,6 +125,11 @@ body {
     --press-scale: 0.97;
   }
 
+  .page-shell {
+    width: 100%;
+    padding-inline: clamp(1.5rem, 4vw, 4rem);
+  }
+
   .press:active,
   .press[data-pressed="true"] {
     scale: var(--press-scale);

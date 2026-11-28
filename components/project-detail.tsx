@@ -32,7 +32,7 @@ function DetailSection({
           {title}
         </h2>
       </div>
-      <div>{children}</div>
+      <div className="max-w-xl">{children}</div>
     </section>
   );
 }
@@ -56,7 +56,7 @@ export function ProjectDetail({
     >
       <PageBackground />
 
-      <div className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col px-6 pb-8 pt-24 sm:px-10 sm:pb-12 sm:pt-28">
+      <div className="page-shell relative flex flex-1 flex-col pb-8 pt-24 sm:pb-12 sm:pt-28">
         <Link
           href={`${localePath(locale, "/")}#projects`}
           className="inline-flex min-h-11 w-fit items-center font-mono text-sm text-muted transition-colors hover:text-accent press [--press-scale:0.98]"

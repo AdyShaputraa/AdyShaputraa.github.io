@@ -7,7 +7,7 @@ function StackGroups({ groups }: { groups: StackGroup[] }) {
       {groups.map((group) => (
         <div key={group.label}>
           <dt className="font-mono text-xs text-muted">{group.label}</dt>
-          <dd className="mt-1 font-mono text-sm leading-relaxed text-foreground">
+          <dd className="mt-1 max-w-prose font-mono text-sm leading-relaxed text-foreground">
             {group.items.join(" · ")}
           </dd>
         </div>

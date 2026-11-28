@@ -93,105 +93,111 @@ export function ContactSection({ copy }: { copy: ContactCopy }) {
       </div>
 
       <div className="mt-10 rounded-xl border border-border bg-surface p-6 sm:p-8">
-        <p className="font-mono text-xs text-muted">
-          <span aria-hidden="true" className="text-accent">
-            $
-          </span>{" "}
-          {copy.prompt}
-        </p>
+        <div className="grid gap-8 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] xl:gap-16">
+          <div>
+            <p className="font-mono text-xs text-muted">
+              <span aria-hidden="true" className="text-accent">
+                $
+              </span>{" "}
+              {copy.prompt}
+            </p>
 
-        <p className="mt-4 break-words font-mono text-[clamp(1.125rem,4.5vw,1.875rem)] font-medium leading-tight text-foreground">
-          {EMAIL_USER}
-          <wbr />
-          <span>@</span>
-          {EMAIL_DOMAIN}
-        </p>
+            <p className="mt-4 break-words font-mono text-[clamp(1.125rem,4.5vw,1.875rem)] font-medium leading-tight text-foreground">
+              {EMAIL_USER}
+              <wbr />
+              <span>@</span>
+              {EMAIL_DOMAIN}
+            </p>
 
-        <div className="mt-7 flex flex-wrap items-center gap-3">
-          <div className="contact-interactive flex flex-wrap items-center gap-3">
-            <a
-              href={mailto ?? getEncodedMailtoHref()}
-              className="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover press"
-            >
-              {copy.emailAction}
-            </a>
-
-            <button
-              type="button"
-              onClick={copyEmail}
-              className={`inline-flex min-h-11 items-center rounded-lg border px-5 text-sm font-medium transition-colors press ${
-                status === "copied"
-                  ? "border-accent text-accent"
-                  : "border-border-control text-foreground hover:border-accent hover:text-accent"
-              }`}
-            >
-              {copy.copyAction}
-            </button>
+            <noscript>
+              <style>{`.contact-interactive{display:none!important}`}</style>
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                {copy.noscriptHint}
+              </p>
+              <a
+                href={getEncodedMailtoHref()}
+                className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent press"
+              >
+                {copy.noscriptAction}
+              </a>
+            </noscript>
           </div>
 
-          <a
-            href="/cv.pdf"
-            download
-            className="inline-flex min-h-11 items-center rounded-lg border border-border-control px-5 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent press"
-          >
-            {copy.cvAction}
-          </a>
-        </div>
+          <div className="xl:border-l xl:border-border xl:pl-12">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="contact-interactive flex flex-wrap items-center gap-3">
+                <a
+                  href={mailto ?? getEncodedMailtoHref()}
+                  className="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover press"
+                >
+                  {copy.emailAction}
+                </a>
 
-        <p
-          role="status"
-          aria-live="polite"
-          className={`mt-3 min-h-5 font-mono text-xs ${
-            status === "failed" ? "text-muted" : "text-accent"
-          }`}
-        >
-          {status === "copied" ? (
-            <>
-              <span aria-hidden="true">✓</span> {copy.copied}
-            </>
-          ) : status === "failed" ? (
-            copy.copyFailed
-          ) : (
-            ""
-          )}
-        </p>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className={`inline-flex min-h-11 items-center rounded-lg border px-5 text-sm font-medium transition-colors press ${
+                    status === "copied"
+                      ? "border-accent text-accent"
+                      : "border-border-control text-foreground hover:border-accent hover:text-accent"
+                  }`}
+                >
+                  {copy.copyAction}
+                </button>
+              </div>
 
-        <noscript>
-          <style>{`.contact-interactive{display:none!important}`}</style>
-          <p className="mt-4 text-sm leading-relaxed text-muted">
-            {copy.noscriptHint}
-          </p>
-          <a
-            href={getEncodedMailtoHref()}
-            className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent press"
-          >
-            {copy.noscriptAction}
-          </a>
-        </noscript>
+              <a
+                href="/cv.pdf"
+                download
+                className="inline-flex min-h-11 items-center rounded-lg border border-border-control px-5 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent press"
+              >
+                {copy.cvAction}
+              </a>
+            </div>
 
-        <div className="mt-8 flex flex-col gap-1 border-t border-border pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-2">
-          <span className="font-mono text-xs text-muted">
-            {copy.linksLabel}
-          </span>
-          <div className="flex flex-wrap gap-x-8 gap-y-1">
-            <a
-              href="https://github.com/AdyShaputraa"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center font-mono text-sm text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent press [--press-scale:0.98]"
+            <p
+              role="status"
+              aria-live="polite"
+              className={`mt-3 min-h-5 font-mono text-xs ${
+                status === "failed" ? "text-muted" : "text-accent"
+              }`}
             >
-              GitHub
-              <span className="sr-only"> ({copy.externalHint})</span>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/adyshptr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center font-mono text-sm text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent press [--press-scale:0.98]"
-            >
-              LinkedIn
-              <span className="sr-only"> ({copy.externalHint})</span>
-            </a>
+              {status === "copied" ? (
+                <>
+                  <span aria-hidden="true">✓</span> {copy.copied}
+                </>
+              ) : status === "failed" ? (
+                copy.copyFailed
+              ) : (
+                ""
+              )}
+            </p>
+
+            <div className="mt-8 flex flex-col gap-1 border-t border-border pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-2">
+              <span className="font-mono text-xs text-muted">
+                {copy.linksLabel}
+              </span>
+              <div className="flex flex-wrap gap-x-8 gap-y-1">
+                <a
+                  href="https://github.com/AdyShaputraa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center font-mono text-sm text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent press [--press-scale:0.98]"
+                >
+                  GitHub
+                  <span className="sr-only"> ({copy.externalHint})</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/adyshptr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center font-mono text-sm text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent press [--press-scale:0.98]"
+                >
+                  LinkedIn
+                  <span className="sr-only"> ({copy.externalHint})</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
