@@ -5,6 +5,7 @@ import { localePath } from "@/lib/i18n";
 export const SITE_URL = "https://adyshaputraa.github.io";
 export const SITE_NAME = "Ady Shaputra";
 export const JOB_TITLE = "Fullstack Software Engineer";
+export const GTM_ID = "GTM-5KM3RHRN";
 
 export const siteIcons: NonNullable<Metadata["icons"]> = {
   icon: [

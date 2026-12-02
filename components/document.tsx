@@ -1,3 +1,4 @@
+import { GoogleTagManager } from "@next/third-parties/google";
 import type { ReactNode } from "react";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
@@ -5,6 +6,7 @@ import { CustomCursor } from "@/components/custom-cursor";
 import { PressFeedback } from "@/components/press-feedback";
 import { ScrollProgress } from "@/components/scroll-progress";
 import type { Locale } from "@/content/types";
+import { GTM_ID } from "@/lib/metadata";
 
 export function Document({
   lang,
@@ -21,6 +23,7 @@ export function Document({
         <script src="/theme-init.js" />
         <script src="/boot-intro.js" />
       </head>
+      <GoogleTagManager gtmId={GTM_ID} />
       <body className={`${GeistSans.variable} ${GeistMono.variable} font-sans`}>
         <a href="#main" className="skip-link press [--press-scale:0.98]">
           {skipLabel}

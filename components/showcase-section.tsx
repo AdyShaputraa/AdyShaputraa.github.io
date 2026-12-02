@@ -1,5 +1,6 @@
 import type { Locale, SiteCopy } from "@/content/types";
 import { getProjectList } from "@/content";
+import { ExperimentShowcase } from "@/components/experiment-showcase";
 import { GitHubShowcase } from "@/components/github-showcase";
 import {
   FeaturedProjectCard,
@@ -64,6 +65,8 @@ export function ShowcaseSection({
           ))}
         </div>
       </div>
+
+      <ExperimentShowcase copy={copy.home.sections.experiments} />
 
       <GitHubShowcase locale={locale} copy={copy.home.sections.github} />
     </section>

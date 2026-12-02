@@ -1,4 +1,5 @@
 import type { SiteCopy } from "@/content/types";
+import { experiments } from "@/content/id/experiments";
 import { github } from "@/content/id/github";
 
 export const site = {
@@ -147,6 +148,7 @@ export const site = {
         scrollPrev: "Geser ke kiri",
         scrollNext: "Geser ke kanan",
       },
+      experiments,
       github,
       contact: {
         title: "Hubungi saya",

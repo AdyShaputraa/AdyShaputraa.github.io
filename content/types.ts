@@ -76,6 +76,32 @@ export interface ProjectsSectionCopy extends SectionCopy {
   scrollNext: string;
 }
 
+export const experimentSlugs = [
+  "website-desa",
+  "kantinkita",
+  "disastermap-indonesia",
+] as const;
+export type ExperimentSlug = (typeof experimentSlugs)[number];
+
+export interface ExperimentCopy {
+  title: string;
+  kind: string;
+  year: string;
+  tagline: string;
+  summary: string;
+  techStack: string[];
+  imageAlt: string;
+}
+
+export interface ExperimentsCopy {
+  label: string;
+  title: string;
+  body: string;
+  repoAction: string;
+  externalHint: string;
+  items: Record<ExperimentSlug, ExperimentCopy>;
+}
+
 export interface ContactCopy {
   title: string;
   body: string;
@@ -175,6 +201,7 @@ export interface SiteCopy {
     };
     sections: {
       projects: ProjectsSectionCopy;
+      experiments: ExperimentsCopy;
       github: GithubCopy;
       contact: ContactCopy;
     };
